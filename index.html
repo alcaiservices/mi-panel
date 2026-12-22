@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Presupuesto</title>
+<meta name="theme-color" content="#0b1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Presupuesto">
+<style>html,body{margin:0;height:100%;background:#0b1f3a;color:#cbd5e1;font:16px -apple-system,system-ui,sans-serif}#m{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:24px}</style>
+</head><body><div id="m">Cargando…</div>
+<script>
+function icon(){try{var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d');x.fillStyle='#0b1f3a';x.fillRect(0,0,180,180);var cs=['#38bdf8','#34d399','#facc15'],hs=[50,80,115];for(var i=0;i<3;i++){x.fillStyle=cs[i];x.fillRect(36+i*36,140-hs[i],28,hs[i]);}x.fillStyle='#fff';x.fillRect(30,148,120,6);var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l);}catch(e){}}
+icon();
+(function(){
+var EXEC='https://script.google.com/macros/s/AKfycbwNVQoKq0nZMswGaHzhcAL2yk-KTD3syJ9ZaO8aUgB7LpzfYkHx_y6u0wvkJKafcU7bpw/exec';
+var m=document.getElementById('m');
+var k=(location.hash.match(/k=([^&]+)/)||[])[1];
+try{if(k)localStorage.setItem('pk',k);else k=localStorage.getItem('pk');}catch(e){}
+if(!k){m.textContent='Falta la clave en el enlace.';return;}
+fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();}).then(function(h){
+ if(h.indexOf('var D=')<0){m.textContent='Acceso denegado o sin datos.';return;}
+ h=h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(location.href.split('#')[0]+'#k='+k)+';');
+ document.open();document.write(h);document.close();icon();
+}).catch(function(){m.textContent='No se pudo cargar. Revisa la conexión y vuelve a intentarlo.';});
+})();
+</script></body></html>
