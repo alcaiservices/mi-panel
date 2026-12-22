@@ -15,10 +15,11 @@ h1{font-size:26px;margin:0 0 4px}.sub{color:#8aa4c8;margin:0 0 22px;font-size:14
 .ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
 .c b{display:block;font-size:18px}.c small{color:#9fb3d1;font-size:13px}
 .lk{margin-left:auto;font-size:18px;color:#8aa4c8}
-#pw{display:none;border:1px solid #1e3a63;background:#10294c;border-radius:18px;padding:16px;margin:12px 0}
-#pw.on{display:block}
-#pw p{margin:0 0 10px;font-size:14px;color:#cbd5e1}
-input[type=email],input[type=password]{margin-bottom:8px;width:100%;height:46px;border-radius:12px;border:1px solid #274873;background:#0b1f3a;color:#fff;font-size:17px;padding:0 12px;outline:none}
+#ac{display:none;border:1px solid #1e3a63;background:#10294c;border-radius:18px;padding:16px;margin:12px 0}
+#ac.on{display:block}
+.tb{display:flex;gap:6px;background:#0b1f3a;border-radius:12px;padding:4px;margin-bottom:14px}.tb button{flex:1;height:40px;border:0;border-radius:9px;background:none;color:#9fb3d1;font:600 15px inherit;font-family:inherit}.tb button[aria-selected=true]{background:#2563eb;color:#fff}#cr{display:none}
+#ac p{margin:0 0 10px;font-size:14px;color:#cbd5e1}
+input[type=email],input[type=password],#cn{margin-bottom:8px;width:100%;height:46px;border-radius:12px;border:1px solid #274873;background:#0b1f3a;color:#fff;font-size:17px;padding:0 12px;outline:none}
 .b{width:100%;height:46px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;margin-top:10px}
 .b:disabled{opacity:.6}
 .er{color:#fca5a5;font-size:13px;margin-top:8px;min-height:16px}
@@ -27,12 +28,20 @@ label{display:flex;align-items:center;gap:8px;font-size:13px;color:#9fb3d1;margi
 </style></head><body><div class="w">
 <h1 id="h">Mis apps</h1><p class="sub" id="s">Elige qué quieres abrir</p>
 <a class="c" href="super.html"><div class="ic" style="background:#064e3b">🛒</div><div><b>Supermercados</b><small>Comparador de precios y lista de la compra</small></div><span class="lk">›</span></a>
-<button class="c" id="bp"><div class="ic" style="background:#1e3a8a">💶</div><div><b>Presupuesto mensual</b><small id="sp">Tus gastos · pide contraseña</small></div><span class="lk" id="lk">🔒</span></button>
-<form id="pw" autocomplete="on"><p>Entra para ver tus gastos.</p>
+<button class="c" id="bp"><div class="ic" style="background:#1e3a8a">💶</div><div><b>Presupuesto mensual</b><small id="sp">Inicia sesión o crea tu cuenta</small></div><span class="lk" id="lk">🔒</span></button>
+<div id="ac"><div class="tb" role="tablist"><button type="button" role="tab" id="ti" aria-selected="true">Iniciar sesión</button><button type="button" role="tab" id="tc" aria-selected="false">Crear cuenta</button></div>
+<form id="pw" autocomplete="on">
 <input type="email" id="m" autocomplete="username" placeholder="Correo" aria-label="Correo">
 <input type="password" id="p" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" enterkeyhint="go">
 <label><input type="checkbox" id="rm" checked> Recordarme en este dispositivo</label>
 <button class="b" id="go" type="submit">Entrar</button><div class="er" id="er" role="alert"></div><a href="cuenta.html" style="color:#7dd3fc;font-size:13px;text-decoration:none">He olvidado mi contraseña</a></form>
+<form id="cr" autocomplete="on">
+<input type="text" id="cn" autocomplete="given-name" maxlength="60" placeholder="Tu nombre" aria-label="Tu nombre">
+<input type="email" id="cm" autocomplete="username" placeholder="Correo" aria-label="Correo">
+<input type="password" id="c1" autocomplete="new-password" placeholder="Contraseña (mínimo 10 caracteres)" aria-label="Contraseña">
+<input type="password" id="c2" autocomplete="new-password" placeholder="Repite la contraseña" aria-label="Repite la contraseña">
+<button class="b" id="cg" type="submit">Crear cuenta</button><div class="er" id="ce" role="alert"></div></form>
+<p id="ok" role="status" style="display:none"></p></div>
 <button class="so" id="so" style="display:none">Cerrar sesión</button>
 </div>
 <script>
@@ -43,10 +52,24 @@ var SB='https://nogbwbhbwqjhsuymscwg.supabase.co',PK='sb_publishable_huJMBkcTIf7
 var $=function(i){return document.getElementById(i);};
 function getU(){try{return JSON.parse(localStorage.getItem('hub_u')||sessionStorage.getItem('hub_u')||'null');}catch(e){return null;}}
 function limpia(){try{['hub_u','ph','pk'].forEach(function(x){localStorage.removeItem(x);});sessionStorage.removeItem('hub_u');}catch(e){}}
-function paint(){var u=getU();$('lk').textContent=u?'›':'🔒';$('so').style.display=u?'block':'none';$('sp').textContent=u?('Sesión de '+u.n):'Tus gastos · pide contraseña';$('h').textContent=u?('Hola, '+u.n):'Mis apps';}
+function paint(){var u=getU();$('lk').textContent=u?'›':'🔒';$('so').style.display=u?'block':'none';$('sp').textContent=u?('Sesión de '+u.n):'Inicia sesión o crea tu cuenta';$('h').textContent=u?('Hola, '+u.n):'Mis apps';}
 paint();
-$('bp').onclick=function(){if(getU()){location.href='presupuesto.html';return;}$('pw').className='on';$('m').focus();};
-$('so').onclick=function(){limpia();paint();};
+$('bp').onclick=function(){if(getU()){location.href='presupuesto.html';return;}$('ac').className='on';modo(0);};
+function modo(c){$('pw').style.display=c?'none':'block';$('cr').style.display=c?'block':'none';$('ok').style.display='none';$('ti').setAttribute('aria-selected',!c);$('tc').setAttribute('aria-selected',!!c);$(c?'cn':'m').focus();}
+$('ti').onclick=function(){modo(0);};$('tc').onclick=function(){modo(1);};
+$('cr').onsubmit=function(ev){
+ ev.preventDefault();var er=$('ce'),b=$('cg'),n=$('cn').value.trim(),m=$('cm').value.trim(),p=$('c1').value;
+ if(!n||!m){er.textContent='Escribe tu nombre y tu correo.';return;}
+ if(p.length<10){er.textContent='La contraseña debe tener al menos 10 caracteres.';return;}
+ if(p!==$('c2').value){er.textContent='Las contraseñas no coinciden.';return;}
+ b.disabled=true;er.textContent='Creando…';
+ fetch(SB+'/auth/v1/signup?redirect_to='+encodeURIComponent('https://alcaiservices.github.io/mi-panel/cuenta.html'),{method:'POST',headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify({email:m,password:p,data:{nombre:n}})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw (j.error_code==='email_address_not_authorized'?'Ese correo todavía no está autorizado. Pide que lo activen.':j.error_code==='user_already_exists'?'Ese correo ya tiene cuenta. Inicia sesión.':j.error_code==='email_address_invalid'?'Revisa el correo, no parece válido.':j.error_code==='weak_password'?'Contraseña demasiado débil. Prueba con otra.':r.status===429?'Demasiados intentos. Espera una hora.':'No se pudo crear la cuenta. Prueba más tarde.');return j.user||j;});})
+ .then(function(u){if(u.identities&&!u.identities.length)throw 'Ese correo ya tiene cuenta. Inicia sesión.';
+  $('c1').value=$('c2').value='';er.textContent='';b.disabled=false;$('m').value=m;$('cr').style.display='none';$('ok').textContent='Cuenta creada. Abre el correo que te hemos mandado para confirmarla y después inicia sesión. Si no lo ves, mira en no deseado.';$('ok').style.display='block';})
+ .catch(function(e){er.textContent=typeof e==='string'?e:'Sin conexión. Prueba otra vez.';b.disabled=false;});
+};
+$('so').onclick=function(){limpia();$('ac').className='';paint();};
 $('pw').onsubmit=function(ev){
  ev.preventDefault();var er=$('er'),go=$('go'),m=$('m').value.trim(),pw=$('p').value;
  if(!m||!pw){er.textContent='Escribe el correo y la contraseña.';return;}
