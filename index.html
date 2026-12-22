@@ -18,7 +18,7 @@ h1{font-size:26px;margin:0 0 4px}.sub{color:#8aa4c8;margin:0 0 22px;font-size:14
 #pw{display:none;border:1px solid #1e3a63;background:#10294c;border-radius:18px;padding:16px;margin:12px 0}
 #pw.on{display:block}
 #pw p{margin:0 0 10px;font-size:14px;color:#cbd5e1}
-input[type=password]{width:100%;height:46px;border-radius:12px;border:1px solid #274873;background:#0b1f3a;color:#fff;font-size:17px;padding:0 12px;outline:none}
+input[type=email],input[type=password]{margin-bottom:8px;width:100%;height:46px;border-radius:12px;border:1px solid #274873;background:#0b1f3a;color:#fff;font-size:17px;padding:0 12px;outline:none}
 .b{width:100%;height:46px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;margin-top:10px}
 .b:disabled{opacity:.6}
 .er{color:#fca5a5;font-size:13px;margin-top:8px;min-height:16px}
@@ -28,48 +28,36 @@ label{display:flex;align-items:center;gap:8px;font-size:13px;color:#9fb3d1;margi
 <h1 id="h">Mis apps</h1><p class="sub" id="s">Elige qué quieres abrir</p>
 <a class="c" href="super.html"><div class="ic" style="background:#064e3b">🛒</div><div><b>Supermercados</b><small>Comparador de precios y lista de la compra</small></div><span class="lk">›</span></a>
 <button class="c" id="bp"><div class="ic" style="background:#1e3a8a">💶</div><div><b>Presupuesto mensual</b><small id="sp">Tus gastos · pide contraseña</small></div><span class="lk" id="lk">🔒</span></button>
-<form id="pw" autocomplete="on"><p>Escribe tu contraseña para ver tus gastos.</p>
-<input type="text" name="username" autocomplete="username" value="presupuesto" style="display:none">
-<input type="password" id="p" autocomplete="current-password" placeholder="Contraseña" enterkeyhint="go">
+<form id="pw" autocomplete="on"><p>Entra para ver tus gastos.</p>
+<input type="email" id="m" autocomplete="username" placeholder="Correo" aria-label="Correo">
+<input type="password" id="p" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" enterkeyhint="go">
 <label><input type="checkbox" id="rm" checked> Recordarme en este dispositivo</label>
-<button class="b" id="go" type="submit">Entrar</button><div class="er" id="er"></div></form>
+<button class="b" id="go" type="submit">Entrar</button><div class="er" id="er" role="alert"></div><a href="cuenta.html" style="color:#7dd3fc;font-size:13px;text-decoration:none">He olvidado mi contraseña</a></form>
 <button class="so" id="so" style="display:none">Cerrar sesión</button>
 </div>
 <script>
-var B=function(b){var s='';new Uint8Array(b).forEach(function(c){s+=String.fromCharCode(c);});return btoa(s);};
-var U8=function(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;};
-function dk(pw,salt){var e=new TextEncoder();return crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
-
 (function(){
 var h=location.hash.match(/k=([^&]+)/);
 if(h){location.replace('presupuesto.html'+location.hash);return;}
+var SB='https://nogbwbhbwqjhsuymscwg.supabase.co',PK='sb_publishable_huJMBkcTIf7OBwco99YXAA_c1-ErFlI';
+var $=function(i){return document.getElementById(i);};
 function getU(){try{return JSON.parse(localStorage.getItem('hub_u')||sessionStorage.getItem('hub_u')||'null');}catch(e){return null;}}
-var u=getU();
-function paint(){u=getU();document.getElementById('lk').textContent=u?'›':'🔒';document.getElementById('so').style.display=u?'block':'none';document.getElementById('sp').textContent=u?('Sesión de '+u.n):'Tus gastos · pide contraseña';document.getElementById('h').textContent=u?('Hola, '+u.n):'Mis apps';}
+function limpia(){try{['hub_u','ph','pk'].forEach(function(x){localStorage.removeItem(x);});sessionStorage.removeItem('hub_u');}catch(e){}}
+function paint(){var u=getU();$('lk').textContent=u?'›':'🔒';$('so').style.display=u?'block':'none';$('sp').textContent=u?('Sesión de '+u.n):'Tus gastos · pide contraseña';$('h').textContent=u?('Hola, '+u.n):'Mis apps';}
 paint();
-document.getElementById('bp').onclick=function(){if(getU()){location.href='presupuesto.html';return;}var f=document.getElementById('pw');f.className='on';setTimeout(function(){document.getElementById('p').focus();},50);};
-document.getElementById('so').onclick=function(){try{localStorage.removeItem('hub_u');sessionStorage.removeItem('hub_u');localStorage.removeItem('ph');localStorage.removeItem('pk');}catch(e){}paint();};
-document.getElementById('pw').onsubmit=function(ev){
- ev.preventDefault();var er=document.getElementById('er'),go=document.getElementById('go'),pw=document.getElementById('p').value;
- if(!pw){er.textContent='Escribe la contraseña.';return;}
- if(!window.crypto||!crypto.subtle){er.textContent='Este navegador no permite el cifrado. Abre la página con https.';return;}
+$('bp').onclick=function(){if(getU()){location.href='presupuesto.html';return;}$('pw').className='on';$('m').focus();};
+$('so').onclick=function(){limpia();paint();};
+$('pw').onsubmit=function(ev){
+ ev.preventDefault();var er=$('er'),go=$('go'),m=$('m').value.trim(),pw=$('p').value;
+ if(!m||!pw){er.textContent='Escribe el correo y la contraseña.';return;}
  go.disabled=true;er.textContent='Comprobando…';
- fetch('users.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(L){
-  var i=0;
-  function next(){
-   if(i>=L.length){er.textContent='Contraseña incorrecta.';go.disabled=false;return;}
-   var b=L[i++];
-   dk(pw,U8(b.s)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:U8(b.iv)},k,U8(b.ct));}).then(function(pt){
-    var d=JSON.parse(new TextDecoder().decode(pt));
-    var prev=null;try{prev=localStorage.getItem('hub_last');}catch(e){}
-    if(prev!==d.n){try{localStorage.removeItem('ph');localStorage.removeItem('pk');}catch(e){}}
-    try{localStorage.setItem('hub_last',d.n);localStorage.removeItem('hub_u');sessionStorage.removeItem('hub_u');
-     (document.getElementById('rm').checked?localStorage:sessionStorage).setItem('hub_u',JSON.stringify(d));}catch(e){}
-    location.href='presupuesto.html';
-   },next);
-  }
-  next();
- }).catch(function(){er.textContent='No se pudo cargar. Revisa la conexión.';go.disabled=false;});
+ fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify({email:m,password:pw})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw (j.error_code==='email_not_confirmed'?'Falta confirmar la cuenta desde el correo que te llegó.':r.status===429?'Demasiados intentos. Espera un poco.':r.status===400?'Correo o contraseña incorrectos.':'No se pudo entrar. Prueba más tarde.');return j.access_token;});})
+ .then(function(t){return fetch(SB+'/rest/v1/accesos?select=nombre,exec_url,clave',{headers:{apikey:PK,Authorization:'Bearer '+t}});})
+ .then(function(r){if(!r.ok)throw 'No se pudieron leer tus datos.';return r.json();})
+ .then(function(L){if(!L.length)throw 'Esta cuenta todavía no tiene un presupuesto asignado.';
+  limpia();($('rm').checked?localStorage:sessionStorage).setItem('hub_u',JSON.stringify({n:L[0].nombre,e:L[0].exec_url,k:L[0].clave}));$('p').value='';location.href='presupuesto.html';})
+ .catch(function(e){er.textContent=typeof e==='string'?e:'Sin conexión. Prueba otra vez.';go.disabled=false;});
 };
 })();
 </script></body></html>
