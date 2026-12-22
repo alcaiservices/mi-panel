@@ -12,14 +12,30 @@ function icon(){try{var c=document.createElement('canvas');c.width=c.height=180;
 icon();
 (function(){
 var EXEC='https://script.google.com/macros/s/AKfycbwNVQoKq0nZMswGaHzhcAL2yk-KTD3syJ9ZaO8aUgB7LpzfYkHx_y6u0wvkJKafcU7bpw/exec';
+var CK='ph';
 var m=document.getElementById('m');
 var k=(location.hash.match(/k=([^&]+)/)||[])[1];
 try{if(k)localStorage.setItem('pk',k);else k=localStorage.getItem('pk');}catch(e){}
 if(!k){m.textContent='Falta la clave en el enlace.';return;}
-fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();}).then(function(h){
- if(h.indexOf('var D=')<0){m.textContent='Acceso denegado o sin datos.';return;}
- h=h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(location.href.split('#')[0]+'#k='+k)+';');
- document.open();document.write(h);document.close();icon();
-}).catch(function(){m.textContent='No se pudo cargar. Revisa la conexión y vuelve a intentarlo.';});
+var RUV=location.href.split('#')[0]+'#k='+k;
+function fix(h){return h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(RUV)+';');}
+function show(h){document.open();document.write(fix(h));document.close();icon();}
+function get(){return fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();});}
+var cached=null;try{cached=localStorage.getItem(CK);}catch(e){}
+if(cached&&cached.indexOf('var D=')>=0){
+ show(cached);
+ get().then(function(h){
+  if(h.indexOf('var D=')<0)return;
+  try{localStorage.setItem(CK,h);}catch(e){}
+  var sh=document.getElementById('sh');
+  if(h!==cached&&!(sh&&sh.className==='on'))show(h);
+ }).catch(function(){});
+}else{
+ get().then(function(h){
+  if(h.indexOf('var D=')<0){m.textContent='Acceso denegado o sin datos.';return;}
+  try{localStorage.setItem(CK,h);}catch(e){}
+  show(h);
+ }).catch(function(){m.textContent='No se pudo cargar. Revisa la conexión y vuelve a intentarlo.';});
+}
 })();
 </script></body></html>
