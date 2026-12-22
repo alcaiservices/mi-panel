@@ -18,9 +18,11 @@ var k=(location.hash.match(/k=([^&]+)/)||[])[1];
 try{if(k)localStorage.setItem('pk',k);else k=localStorage.getItem('pk');}catch(e){}
 if(!k){m.textContent='Falta la clave en el enlace.';return;}
 var RUV=location.href.split('#')[0]+'#k='+k;
-function fix(h){return h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(RUV)+';');}
-function show(h){document.open();document.write(fix(h));document.close();icon();}
+function fix(h){return h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(RUV)+';').replace('top.location.href=RU','__ref(this)');}
+function ref(b){try{b.textContent='Actualizando…';b.disabled=true;}catch(e){}fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&fr=1&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();}).then(function(h){if(h.indexOf('var D=')<0)throw 0;try{localStorage.setItem(CK,h);}catch(e){}show(h);}).catch(function(){try{b.textContent='Sin conexión · reintentar';b.disabled=false;}catch(e){}});}
+function show(h){document.open();document.write(fix(h));document.close();window.__ref=ref;icon();}
 function get(){return fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();});}
+window.__ref=ref;
 var cached=null;try{cached=localStorage.getItem(CK);}catch(e){}
 if(cached&&cached.indexOf('var D=')>=0){
  show(cached);
