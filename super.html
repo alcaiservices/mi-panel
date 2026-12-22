@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Supermercados</title>
+<meta name="theme-color" content="#0b1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Supermercados">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0b1f3a;color:#e2e8f0;font:15px -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+body{padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:#0b1f3a;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid #1e3a63}
+.row{display:flex;align-items:center;gap:10px}
+.home{color:#7dd3fc;text-decoration:none;font-size:14px;padding:6px 8px 6px 0}
+h1{margin:0;font-size:19px;flex:1}
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tabs button,.seg button,.chip{border:0;border-radius:10px;background:#16325a;color:#cbd5e1;padding:8px 12px;font-size:14px;font-weight:600}
+.tabs button{flex:1}
+.tabs button.on,.seg button.on,.chip.on{background:#2563eb;color:#fff}
+input[type=search],input[type=number]{width:100%;height:42px;border-radius:12px;border:1px solid #274873;background:#10294c;color:#fff;font-size:16px;padding:0 12px;outline:none}
+.wrap{padding:10px 14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:6px 11px;font-size:13px}
+.ctl{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:6px 0 2px}
+.seg{display:flex;gap:4px}
+.seg button{padding:6px 10px;font-size:13px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1}
+.sw i{width:38px;height:22px;border-radius:12px;background:#334e77;position:relative;display:inline-block;transition:.15s}
+.sw i:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on i{background:#16a34a}.sw.on i:after{left:18px}
+.cnt{font-size:12px;color:#8aa4c8;margin:6px 2px}
+.card{background:#12294b;border:1px solid #1e3a63;border-radius:16px;padding:12px 13px;margin:9px 0}
+.nm{font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.ct{font-size:12px;color:#8aa4c8;margin-top:1px}
+.best{display:inline-block;margin:8px 0 6px;background:#064e3b;color:#6ee7b7;border-radius:10px;padding:5px 10px;font-weight:700;font-size:14px}
+.pp{display:flex;flex-wrap:wrap;gap:6px}
+.pp span{background:#0e2342;border:1px solid #214270;border-radius:9px;padding:4px 8px;font-size:13px;color:#cbd5e1}
+.pp span b{color:#fff}
+.pp span.w{border-color:#16a34a;color:#6ee7b7}
+.pp small{color:#8aa4c8}
+.pr{margin-top:7px;font-size:13px;color:#fcd34d}
+.nt{margin-top:7px;font-size:12px;color:#9fb3d1;line-height:1.35;display:none}
+.card.open .nt{display:block}
+.add{border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:20px;line-height:1;width:34px;height:34px;flex:none}
+.add.in{background:#16a34a}
+.nb{color:#7dd3fc;font-size:12px;background:none;border:0;padding:6px 0 0;font-weight:600}
+.tot{display:grid;gap:8px}
+.tt{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:10px 12px;background:#0e2342;border:1px solid #214270}
+.tt.w{border-color:#16a34a;background:#052e22}
+.tt b{font-size:18px}
+.q{display:flex;align-items:center;gap:8px;margin-top:8px}
+.q input{width:86px;height:36px;font-size:15px}
+.q button{border:0;background:#334e77;color:#fff;border-radius:9px;width:36px;height:36px;font-size:18px}
+.q .rm{background:#7f1d1d;width:auto;padding:0 12px;font-size:13px;margin-left:auto}
+.em{text-align:center;color:#8aa4c8;padding:30px 10px}
+.fine{font-size:12px;color:#8aa4c8;margin:10px 2px}
+</style></head><body>
+<div class="top">
+ <div class="row"><a class="home" href="index.html">‹ Inicio</a><h1>Supermercados</h1></div>
+ <div class="tabs"><button id="t1" class="on">Precios</button><button id="t2">Lista de la compra</button></div>
+</div>
+<div class="wrap" id="app"></div>
+<script>
+var DATA=[{"n":"Solomillo de pollo","c":"Carne","u":"kg","p":{"m":8},"pr":{},"iva":0,"nota":""},{"n":"Alitas de pollo","c":"Carne","u":"kg","p":{"m":4.45},"pr":{},"iva":0,"nota":""},{"n":"Filetes de pollo normal","c":"Carne","u":"kg","p":{"m":7.3},"pr":{},"iva":0,"nota":""},{"n":"Filetes de pollo finos","c":"Carne","u":"kg","p":{"m":7.7},"pr":{},"iva":0,"nota":""},{"n":"Pechugas enteras","c":"Carne","u":"kg","p":{"m":6.65},"pr":{},"iva":0,"nota":""},{"n":"Pechugas enteras (familiar)","c":"Carne","u":"kg","p":{"m":6.2},"pr":{},"iva":0,"nota":""},{"n":"Pechuga de pavo","c":"Carne","u":"kg","p":{"m":8.45},"pr":{},"iva":0,"nota":""},{"n":"Pechuga de pavo extratiernos","c":"Carne","u":"kg","p":{"m":9},"pr":{},"iva":0,"nota":""},{"n":"Hamburguesas premium","c":"Carne","u":"kg","p":{"m":16.67,"c":15.83,"a":15.8},"pr":{"m":19,"c":17},"iva":10,"nota":"Mercadona: 98,5 % carne, 18 g grasa. Carrefour (añojo Círculo de Calidad 2x150 g) 15,83; otras: vaca madurada 16,11, lomo vacuno 16,67, ecológica 16,58. Proteína Carrefour 12,6-20,3 según marca."},{"n":"Hamburguesas normales","c":"Carne","u":"kg","p":{"m":10.92,"c":10.72},"pr":{"m":17,"c":16},"iva":10,"nota":"88 % carne; 14-15 g grasa."},{"n":"Lomo de salmón congelado","c":"Pescado","u":"kg","p":{"m":23.8,"c":21.96},"pr":{"m":23},"iva":0,"nota":"Carrefour: pack 2x125 g, El Mercado 21,96 (Exkimo 23,8)."},{"n":"Salmón entero en rodajas","c":"Pescado","u":"kg","p":{"m":9.95,"c":9.39},"pr":{"m":23},"iva":10,"nota":""},{"n":"Salmón medio en rodajas","c":"Pescado","u":"kg","p":{"m":9.95,"c":9.39},"pr":{"m":23},"iva":10,"nota":""},{"n":"Filete de salmón abierto (pescadería)","c":"Pescado","u":"kg","p":{"m":9.95,"c":9.39},"pr":{"m":23},"iva":10,"nota":""},{"n":"Filete de salmón envasado","c":"Pescado","u":"kg","p":{"m":19,"c":20.69},"pr":{"m":23},"iva":0,"nota":""},{"n":"Escalopes de salmón envasado","c":"Pescado","u":"kg","p":{"m":24,"c":23.49},"pr":{"m":23},"iva":0,"nota":""},{"n":"Salmón ahumado","c":"Pescado","u":"kg","p":{"m":36,"c":35.97,"a":33.95},"pr":{"m":22},"iva":0,"nota":""},{"n":"Lata de atún natural (pack)","c":"Pescado","u":"kg","p":{"m":23.67,"c":23.67},"pr":{"m":23},"iva":0,"nota":""},{"n":"Atún natural","c":"Pescado","u":"kg","p":{"m":11.66,"c":11.58,"a":11.17},"pr":{},"iva":0,"nota":"Carrefour marca propia 11,58; Calvo 20,09."},{"n":"Guacamole pequeño","c":"Fruta y verdura","u":"kg","p":{"m":9,"c":8.45},"pr":{},"iva":0,"nota":""},{"n":"Guacamole grande","c":"Fruta y verdura","u":"kg","p":{"m":7.9,"c":7.5},"pr":{},"iva":0,"nota":""},{"n":"Aguacate pequeño","c":"Fruta y verdura","u":"kg","p":{"m":5,"c":4.65},"pr":{},"iva":4,"nota":""},{"n":"Aguacate grande","c":"Fruta y verdura","u":"kg","p":{"m":5,"c":5.69},"pr":{},"iva":4,"nota":""},{"n":"Zanahoria 1 kg","c":"Fruta y verdura","u":"kg","p":{"m":1.2,"c":1.15},"pr":{},"iva":4,"nota":""},{"n":"Zanahoria 0,5 kg","c":"Fruta y verdura","u":"kg","p":{"m":1.6,"c":1.5},"pr":{},"iva":4,"nota":""},{"n":"Pepino","c":"Fruta y verdura","u":"kg","p":{"m":1.7,"c":1.69},"pr":{},"iva":4,"nota":""},{"n":"Naranja de zumo","c":"Fruta y verdura","u":"kg","p":{"m":1.95,"c":1.98,"f":1.79},"pr":{},"iva":4,"nota":""},{"n":"Naranja de mesa","c":"Fruta y verdura","u":"kg","p":{"m":2.5,"c":1.89,"f":1.79},"pr":{},"iva":4,"nota":""},{"n":"Calabacín","c":"Fruta y verdura","u":"kg","p":{"m":1.9,"c":1.7,"f":1.95},"pr":{},"iva":4,"nota":"Carrefour: 1,89 y 1,7 según formato."},{"n":"Patata para guarnición","c":"Fruta y verdura","u":"kg","p":{"m":2.55,"c":1.69,"f":1.25},"pr":{},"iva":4,"nota":""},{"n":"Patata normal","c":"Fruta y verdura","u":"kg","p":{"m":1,"c":0.99},"pr":{},"iva":4,"nota":"Mercadona: granel 1,9; 3 kg 1,55; 5 kg 1. Carrefour: 0,99 y 1,35."},{"n":"Kiwi","c":"Fruta y verdura","u":"kg","p":{"m":4.55,"c":3.99,"f":5.95},"pr":{},"iva":4,"nota":"Mercadona: granel 4,65, caja 4,55. Carrefour: 4,55 y 3,99."},{"n":"Mandarina","c":"Fruta y verdura","u":"kg","p":{"m":1.95,"c":2.15,"f":2.95},"pr":{},"iva":4,"nota":"Mercadona: granel 2,65; 3 kg 1,95. Carrefour: 2,59 y 2,15."},{"n":"Tomate cherry","c":"Fruta y verdura","u":"kg","p":{"m":4.4,"c":4,"a":4.38},"pr":{},"iva":4,"nota":""},{"n":"Peras","c":"Fruta y verdura","u":"kg","p":{"m":2.5,"c":2.39,"a":2.45},"pr":{},"iva":4,"nota":""},{"n":"Uvas","c":"Fruta y verdura","u":"kg","p":{"m":2.75,"c":3.55,"a":3.1},"pr":{},"iva":4,"nota":"Mercadona: 2,75 y 3,75."},{"n":"Arándanos","c":"Fruta y verdura","u":"kg","p":{"m":26,"c":23.28,"a":24.6},"pr":{},"iva":4,"nota":"Convertido desde bandeja de 500 g (13 / 11,64 / 12,3 €)."},{"n":"Plátanos","c":"Fruta y verdura","u":"kg","p":{"m":1.25,"c":1.19},"pr":{},"iva":4,"nota":""},{"n":"Huevos (docena)","c":"Lácteos y huevos","u":"pack","p":{"m":2.85,"c":2.85},"pr":{},"iva":4,"nota":"Precio por docena, no por kg."},{"n":"Huevos (24)","c":"Lácteos y huevos","u":"pack","p":{"m":5.25,"c":5.25,"a":5.24},"pr":{},"iva":4,"nota":"Precio por pack de 24."},{"n":"Leche semidesnatada","c":"Lácteos y huevos","u":"l","p":{"m":0.84,"c":0.84,"k":0.95,"a":0.82},"pr":{},"iva":0,"nota":""},{"n":"Havarti light","c":"Lácteos y huevos","u":"kg","p":{"m":9.66,"c":9.96,"k":12.67,"a":8.97},"pr":{"m":27,"c":29},"iva":4,"nota":"17 g grasa. Carrefour: mezcla tierno light 9,96; otras 12,25-23,67."},{"n":"Philadelphia light","c":"Lácteos y huevos","u":"kg","p":{"m":4.66,"c":10.26},"pr":{"m":9,"c":12},"iva":4,"nota":"Mercadona: Hacendado 4,66 (9 g proteína) y Philadelphia 270 g 7,2 (12 g)."},{"n":"Mozzarella para pizza","c":"Lácteos y huevos","u":"kg","p":{"m":8,"c":8,"a":7.48},"pr":{"m":21,"c":25},"iva":4,"nota":"Mercadona lleva almidón."},{"n":"Mozzarella bola light","c":"Lácteos y huevos","u":"kg","p":{"m":7.2,"c":15.92,"a":6.8},"pr":{},"iva":4,"nota":"Carrefour: Galbani 15,92."},{"n":"Queso fresco light","c":"Lácteos y huevos","u":"kg","p":{"m":8.8,"c":4.1,"a":4.36},"pr":{"m":13,"c":10},"iva":4,"nota":"Mercadona 5,7 g grasa; Carrefour 0,5 g grasa."},{"n":"Cottage","c":"Lácteos y huevos","u":"kg","p":{"m":6.75,"c":8.1},"pr":{},"iva":4,"nota":"Carrefour: versión proteínas. Dia: 8,57 (Philadelphia)."},{"n":"Queso batido","c":"Lácteos y huevos","u":"kg","p":{"m":2.2,"c":2.2},"pr":{},"iva":0,"nota":"El proteico de Carrefour no compensa."},{"n":"Kéfir","c":"Lácteos y huevos","u":"kg","p":{"m":2.2,"c":5.65,"a":2.1},"pr":{"m":3.9,"a":4.4},"iva":0,"nota":"Carrefour: Activia 5,65; Pastoret 7,32; Carrefour cabra eco 7,5; vaca eco 7,74; Kaiku 6,43. Mercadona lleva nata."},{"n":"Kéfir líquido","c":"Lácteos y huevos","u":"kg","p":{"m":3.6,"c":2.1},"pr":{"m":3.9},"iva":0,"nota":"Carrefour: marca propia 2,1; Barranquilla 2,05; Nestlé 4,1; Margui 3,96. Buena opción en Mercadona."},{"n":"Yogur 0 %","c":"Lácteos y huevos","u":"kg","p":{"m":1.4,"c":1.4,"a":1.19},"pr":{"m":4.3,"c":3.9,"a":4.3},"iva":0,"nota":"Mercadona, la mejor opción según tu hoja."},{"n":"Yogur proteína","c":"Lácteos y huevos","u":"kg","p":{"m":2.9,"c":2.92,"a":5},"pr":{"m":10,"c":10,"a":10},"iva":0,"nota":"Carrefour: Danone 4,91."},{"n":"Gelatina proteína","c":"Lácteos y huevos","u":"kg","p":{"m":3.875,"c":3.87},"pr":{"m":10,"c":6},"iva":0,"nota":"Carrefour lleva sucralosa."},{"n":"Lomo embuchado","c":"Charcutería","u":"kg","p":{"m":17,"c":18.32},"pr":{"m":38,"c":35},"iva":10,"nota":"Grasa: 5 g Mercadona, 6,7 g Carrefour."},{"n":"Jamón cocido","c":"Charcutería","u":"kg","p":{"m":11.25,"c":13.49,"a":14.6},"pr":{"m":19,"a":20},"iva":10,"nota":"Mercadona 92 % carne (malo según tu hoja). Aldi 95-96 % carne (14,6 y 15,27). Carrefour: El Pozo 13,49 (92 %), Bonatur 14,89 (92 %), Círculo de Calidad sin fosfatos 14,77 (93 %)."},{"n":"Maíz grande","c":"Despensa","u":"kg","p":{"m":3.6,"c":3.69,"a":3.55},"pr":{},"iva":0,"nota":""},{"n":"Maíz pequeño","c":"Despensa","u":"kg","p":{"m":5.95,"c":5.93},"pr":{},"iva":0,"nota":""},{"n":"Tortitas de legumbres","c":"Despensa","u":"kg","p":{"m":16.056},"pr":{},"iva":0,"nota":""},{"n":"Tortitas para burritos (normal)","c":"Despensa","u":"kg","p":{"m":3.1,"k":2.78,"a":2.78},"pr":{},"iva":0,"nota":"Aldi: aceite de palma."},{"n":"Tortitas para burritos (integral)","c":"Despensa","u":"kg","p":{"m":4.3,"a":4.04},"pr":{},"iva":0,"nota":"Aldi marcado con ?."},{"n":"Tortitas para burritos (avena)","c":"Despensa","u":"kg","p":{"m":5.1},"pr":{},"iva":0,"nota":""},{"n":"Palomitas","c":"Despensa","u":"kg","p":{"m":4.075,"c":4.07},"pr":{"m":9.8},"iva":0,"nota":"20 g de saturadas; aceite de palma."},{"n":"Pan de hamburguesa","c":"Despensa","u":"kg","p":{"m":4.3,"c":3.97,"k":4.93},"pr":{},"iva":0,"nota":"Mercadona 7,3 y 4,3. Carrefour: Dulcesol 5,85; XXL 4 ud 3,97. Dia: 5,63 (300 g) y 6,57 (150 g), ingredientes distintos."},{"n":"Arroz microondas","c":"Despensa","u":"kg","p":{"m":1.9,"c":1.9},"pr":{},"iva":0,"nota":""},{"n":"Arroz microondas integral","c":"Despensa","u":"kg","p":{"c":2.78},"pr":{},"iva":0,"nota":""},{"n":"Arroz en vaso","c":"Despensa","u":"kg","p":{"m":4.2,"c":4.4,"k":3.48},"pr":{"m":2.7,"c":3.7},"iva":0,"nota":"Mercadona 97 % aceite de oliva virgen. Carrefour: 96 % girasol o 96,2 % oliva. Nomen sin gluten 5,96."},{"n":"Arroz en vaso integral","c":"Despensa","u":"kg","p":{"m":4.2,"c":4.2,"k":3.48},"pr":{"m":3.8,"c":3.5},"iva":0,"nota":"Mercadona 98 % girasol refinado. Carrefour: 96 % girasol o 97,2 % oliva. Nomen 5,08."},{"n":"Tostaditas pan de fibra y sésamo","c":"Despensa","u":"kg","p":{"m":4.6,"c":4.6,"k":3.96,"a":3.96},"pr":{"m":13,"c":11,"a":9.6},"iva":0,"nota":"Grasa: 7,6 g Mercadona, 2,4 g Carrefour, 1,7 g Aldi."},{"n":"Almendras fritas","c":"Despensa","u":"kg","p":{"m":14.75,"c":18.76,"a":13.95},"pr":{},"iva":0,"nota":""},{"n":"Semillas de chía","c":"Despensa","u":"kg","p":{"m":9.6,"c":8.6,"k":6.63},"pr":{},"iva":0,"nota":""},{"n":"Agua (garrafa 6 L)","c":"Bebidas","u":"l","p":{"m":0.13,"k":0.12},"pr":{},"iva":0,"nota":""},{"n":"Agua (garrafa 8 L)","c":"Bebidas","u":"l","p":{"m":0.119},"pr":{},"iva":0,"nota":""},{"n":"Cerveza Victoria","c":"Bebidas","u":"l","p":{"m":1.576,"c":2.24,"k":1.24},"pr":{},"iva":0,"nota":""},{"n":"Sanex roll-on 50 ml","c":"Limpieza e higiene","u":"100ml","p":{"m":3.8,"c":4.58,"k":3.74,"a":4.7},"pr":{},"iva":0,"nota":"Unidad dudosa en la hoja."},{"n":"Fairy lavavajillas","c":"Limpieza e higiene","u":"l","p":{"m":4.3,"c":3.07,"k":1.91,"a":4.39},"pr":{},"iva":0,"nota":""},{"n":"Bolsas de basura 5 L","c":"Limpieza e higiene","u":"ud","p":{"m":0.034,"c":0.022,"k":0.022},"pr":{},"iva":0,"nota":"Precio por bolsa."}];
+var ST=[['m','Mercadona'],['c','Carrefour'],['k','Cash'],['a','Aldi'],['f','Frutería']];
+var NAME={m:'Mercadona',c:'Carrefour',k:'Cash',a:'Aldi',f:'Frutería'};
+var UN={kg:'€/kg',l:'€/l',pack:'€/pack',ud:'€/ud','100ml':'€/100 ml'};
+function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var S={tab:1,q:'',cat:'Todas',mode:'kg',joven:ls('sj',true),list:ls('sl',[]),open:{}};
+var CATS=['Todas'];DATA.forEach(function(d){if(CATS.indexOf(d.c)<0)CATS.push(d.c);});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function f(v,u){var d=v<0.1?3:2;return v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function eff(d,s){var v=d.p[s];if(v==null)return null;if(s==='c'&&S.joven&&d.iva>0)return v/(1+d.iva/100);return v;}
+function best(d){var b=null;ST.forEach(function(x){var v=eff(d,x[0]);if(v!=null&&(b===null||v<b.v))b={s:x[0],v:v};});return b;}
+function prot(d,s){var v=d.pr[s];if(v==null)v=d.pr.m!=null?d.pr.m:(d.pr.c!=null?d.pr.c:d.pr.a);return v;}
+function pbest(d){var b=null;ST.forEach(function(x){var v=eff(d,x[0]);var p=prot(d,x[0]);if(v!=null&&p!=null&&p>0){var r=10*v/p;if(b===null||r<b.r)b={s:x[0],r:r,p:p};}});return b;}
+function inList(i){for(var k=0;k<S.list.length;k++)if(S.list[k].i===i)return k;return -1;}
+function card(d,i){
+ var b=best(d),h='<div class="card'+(S.open[i]?' open':'')+'" data-i="'+i+'"><div class="nm"><div>'+esc(d.n)+'<div class="ct">'+esc(d.c)+' · '+UN[d.u]+'</div></div><button class="add'+(inList(i)>=0?' in':'')+'" data-a="'+i+'">'+(inList(i)>=0?'✓':'+')+'</button></div>';
+ if(S.mode==='prot'){var pb=pbest(d);h+='<div class="best">'+f(pb.r)+' €/100 g de proteína · '+NAME[pb.s]+'</div>';}
+ else if(b){h+='<div class="best">'+f(b.v)+' '+UN[d.u]+' · '+NAME[b.s]+'</div>';}
+ h+='<div class="pp">';
+ ST.forEach(function(x){var v=eff(d,x[0]);if(v==null)return;var w=(b&&b.s===x[0]&&Object.keys(d.p).length>1);var extra=(x[0]==='c'&&S.joven&&d.iva>0)?' <small>sin IVA</small>':'';h+='<span class="'+(w?'w':'')+'">'+x[1]+' <b>'+f(v)+'</b>'+extra+'</span>';});
+ h+='</div>';
+ var pp=d.pr.m!=null?d.pr.m:(d.pr.c!=null?d.pr.c:d.pr.a);
+ if(S.mode==='kg'&&pp!=null&&b){h+='<div class="pr">'+pp.toLocaleString('es-ES')+' g de proteína/100 g · '+f(10*b.v/pp)+' €/100 g de proteína</div>';}
+ if(d.nota){h+='<button class="nb" data-n="'+i+'">'+(S.open[i]?'Ocultar detalle':'Ver detalle')+'</button><div class="nt">'+esc(d.nota)+'</div>';}
+ return h+'</div>';
+}
+function precios(){
+ var h='<input type="search" id="q" placeholder="Buscar producto…" value="'+esc(S.q)+'" autocomplete="off">';
+ h+='<div class="chips">'+CATS.map(function(c){return '<button class="chip'+(S.cat===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
+ h+='<div class="ctl"><div class="seg"><button data-m="kg" class="'+(S.mode==='kg'?'on':'')+'">Precio/kg</button><button data-m="prot" class="'+(S.mode==='prot'?'on':'')+'">€/proteína</button></div>';
+ h+='<div class="sw'+(S.joven?' on':'')+'" id="jv"><span>Tarjeta Joven Carrefour</span><i></i></div></div>';
+ var q=S.q.trim().toLowerCase();
+ var L=[];DATA.forEach(function(d,i){
+  if(S.cat!=='Todas'&&d.c!==S.cat)return;
+  if(q&&d.n.toLowerCase().indexOf(q)<0)return;
+  var key;
+  if(S.mode==='prot'){var pb=pbest(d);if(!pb)return;key=pb.r;}
+  else{var b=best(d);if(!b)return;key=b.v;}
+  L.push([key,i]);});
+ L.sort(function(a,b){return a[0]-b[0];});
+ h+='<div class="cnt">'+L.length+' productos · '+(S.mode==='prot'?'de menos a más €/100 g de proteína':'de más barato a más caro (por unidad de cada producto)')+'</div>';
+ if(!L.length)h+='<div class="em">No hay productos con ese filtro.</div>';
+ L.forEach(function(x){h+=card(DATA[x[1]],x[1]);});
+ h+='<div class="fine">Datos de tu hoja «Comida supermercado». Carrefour con Tarjeta Joven: precio sin IVA en secciones frescas (IVA estimado por producto).</div>';
+ return h;
+}
+function lista(){
+ if(!S.list.length)return '<div class="em">Tu lista está vacía.<br>Añade productos con el botón + en la pestaña Precios.</div>';
+ var T={},miss={},mix=0,mixOk=true;
+ ST.forEach(function(x){T[x[0]]=0;miss[x[0]]=0;});
+ S.list.forEach(function(it){var d=DATA[it.i];ST.forEach(function(x){var v=eff(d,x[0]);if(v==null)miss[x[0]]++;else T[x[0]]+=v*it.q;});var b=best(d);if(b)mix+=b.v*it.q;else mixOk=false;});
+ var bestS=null;ST.forEach(function(x){if(miss[x[0]]===0&&(bestS===null||T[x[0]]<T[bestS]))bestS=x[0];});
+ var h='<div class="tot">';
+ ST.forEach(function(x){var s=x[0];if(miss[s]===S.list.length)return;var ok=miss[s]===0;h+='<div class="tt'+(s===bestS?' w':'')+'"><span>'+x[1]+(ok?'':' <small style="color:#fca5a5">(faltan '+miss[s]+')</small>')+'</span><b>'+f(T[s])+' €</b></div>';});
+ h+='<div class="tt" style="border-style:dashed"><span>Repartiendo cada producto donde es más barato</span><b>'+f(mix)+' €</b></div></div>';
+ h+='<div class="fine">'+(bestS?'Comprando todo en un solo sitio, lo más barato es '+NAME[bestS]+'.':'Ninguna tienda tiene precio para todos los productos de la lista.')+'</div>';
+ S.list.forEach(function(it,k){var d=DATA[it.i];var st=(d.u==='kg'||d.u==='l')?0.25:1;h+='<div class="card"><div class="nm"><div>'+esc(d.n)+'<div class="ct">'+UN[d.u]+'</div></div></div><div class="q"><button data-d="'+k+'">−</button><input type="number" inputmode="decimal" min="0" step="'+st+'" value="'+it.q+'" data-q="'+k+'"><span class="ct">'+(d.u==='kg'?'kg':d.u==='l'?'l':'uds')+'</span><button data-u="'+k+'">+</button><button class="rm" data-r="'+k+'">Quitar</button></div></div>';});
+ return h;
+}
+function render(){
+ document.getElementById('t1').className=S.tab===1?'on':'';
+ document.getElementById('t2').className=S.tab===2?'on':'';
+ document.getElementById('t2').textContent='Lista de la compra'+(S.list.length?' ('+S.list.length+')':'');
+ var y=window.scrollY;var focus=document.activeElement&&document.activeElement.id==='q';
+ document.getElementById('app').innerHTML=S.tab===1?precios():lista();
+ if(focus){var e=document.getElementById('q');e.focus();e.setSelectionRange(e.value.length,e.value.length);}
+ window.scrollTo(0,y);
+}
+document.getElementById('t1').onclick=function(){S.tab=1;render();};
+document.getElementById('t2').onclick=function(){S.tab=2;render();window.scrollTo(0,0);};
+var app=document.getElementById('app');
+app.addEventListener('input',function(e){
+ if(e.target.id==='q'){S.q=e.target.value;render();}
+ else if(e.target.getAttribute('data-q')!==null){var k=+e.target.getAttribute('data-q');var v=parseFloat(String(e.target.value).replace(',','.'));if(v>=0){S.list[k].q=v;sv('sl',S.list);}}
+});
+app.addEventListener('change',function(e){if(e.target.getAttribute('data-q')!==null)render();});
+app.addEventListener('click',function(e){
+ var t=e.target.closest('[data-a],[data-n],[data-c],[data-m],[data-d],[data-u],[data-r],#jv');if(!t)return;
+ if(t.id==='jv'){S.joven=!S.joven;sv('sj',S.joven);render();return;}
+ if(t.hasAttribute('data-a')){var i=+t.getAttribute('data-a');var k=inList(i);if(k>=0)S.list.splice(k,1);else S.list.push({i:i,q:1});sv('sl',S.list);render();return;}
+ if(t.hasAttribute('data-n')){var n=+t.getAttribute('data-n');S.open[n]=!S.open[n];render();return;}
+ if(t.hasAttribute('data-c')){S.cat=t.getAttribute('data-c');render();return;}
+ if(t.hasAttribute('data-m')){S.mode=t.getAttribute('data-m');render();return;}
+ var k2;
+ if(t.hasAttribute('data-d')){k2=+t.getAttribute('data-d');var st=(DATA[S.list[k2].i].u==='kg'||DATA[S.list[k2].i].u==='l')?0.25:1;S.list[k2].q=Math.max(0,Math.round((S.list[k2].q-st)*100)/100);}
+ else if(t.hasAttribute('data-u')){k2=+t.getAttribute('data-u');var st2=(DATA[S.list[k2].i].u==='kg'||DATA[S.list[k2].i].u==='l')?0.25:1;S.list[k2].q=Math.round((S.list[k2].q+st2)*100)/100;}
+ else if(t.hasAttribute('data-r')){S.list.splice(+t.getAttribute('data-r'),1);}
+ sv('sl',S.list);render();
+});
+render();
+</script></body></html>
