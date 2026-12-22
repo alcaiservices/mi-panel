@@ -89,6 +89,7 @@ function card(d,i){
  if(d.nota){h+='<button class="nb" data-n="'+i+'">'+(S.open[i]?'Ocultar detalle':'Ver detalle')+'</button><div class="nt">'+esc(d.nota)+'</div>';}
  return h+'</div>';
 }
+var UO={kg:1,l:2,'100ml':3,pack:4,ud:5};
 function precios(){
  var h='<input type="search" id="q" placeholder="Buscar producto…" value="'+esc(S.q)+'" autocomplete="off">';
  h+='<div class="chips">'+CATS.map(function(c){return '<button class="chip'+(S.cat===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
@@ -101,9 +102,9 @@ function precios(){
   var key;
   if(S.mode==='prot'){var pb=pbest(d);if(!pb)return;key=pb.r;}
   else{var b=best(d);if(!b)return;key=b.v;}
-  L.push([key,i]);});
+  L.push([S.mode==='prot'?key:(UO[d.u]||9)*100000+key,i]);});
  L.sort(function(a,b){return a[0]-b[0];});
- h+='<div class="cnt">'+L.length+' productos · '+(S.mode==='prot'?'de menos a más €/100 g de proteína':'de más barato a más caro (por unidad de cada producto)')+'</div>';
+ h+='<div class="cnt">'+L.length+' productos · '+(S.mode==='prot'?'de menos a más €/100 g de proteína':'más barato primero: primero los €/kg, luego €/l y por unidad')+'</div>';
  if(!L.length)h+='<div class="em">No hay productos con ese filtro.</div>';
  L.forEach(function(x){h+=card(DATA[x[1]],x[1]);});
  h+='<div class="fine">Datos de tu hoja «Comida supermercado». Carrefour con Tarjeta Joven: precio sin IVA en secciones frescas (IVA estimado por producto).</div>';
