@@ -1,43 +1,75 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Presupuesto</title>
+<title>Cuadro de mandos</title>
 <meta name="theme-color" content="#0b1f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Presupuesto">
-<style>html,body{margin:0;height:100%;background:#0b1f3a;color:#cbd5e1;font:16px -apple-system,system-ui,sans-serif}#m{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:24px}</style>
-</head><body><div id="m">Cargando…</div>
+<meta name="apple-mobile-web-app-title" content="Mis apps">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b1f3a;color:#e2e8f0;font:16px -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:#8aa4c8;margin:0 0 22px;font-size:14px}
+.c{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid #1e3a63;background:#12294b;border-radius:18px;padding:18px;margin:12px 0;color:#fff;font:inherit;cursor:pointer;text-decoration:none}
+.c:active{background:#183663}
+.ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.c b{display:block;font-size:18px}.c small{color:#9fb3d1;font-size:13px}
+.lk{margin-left:auto;font-size:18px;color:#8aa4c8}
+#pw{display:none;border:1px solid #1e3a63;background:#10294c;border-radius:18px;padding:16px;margin:12px 0}
+#pw.on{display:block}
+#pw p{margin:0 0 10px;font-size:14px;color:#cbd5e1}
+input[type=password]{width:100%;height:46px;border-radius:12px;border:1px solid #274873;background:#0b1f3a;color:#fff;font-size:17px;padding:0 12px;outline:none}
+.b{width:100%;height:46px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;margin-top:10px}
+.b:disabled{opacity:.6}
+.er{color:#fca5a5;font-size:13px;margin-top:8px;min-height:16px}
+label{display:flex;align-items:center;gap:8px;font-size:13px;color:#9fb3d1;margin-top:10px}
+.so{background:none;border:0;color:#7dd3fc;font-size:13px;margin-top:18px;padding:6px 0}
+</style></head><body><div class="w">
+<h1 id="h">Mis apps</h1><p class="sub" id="s">Elige qué quieres abrir</p>
+<a class="c" href="super.html"><div class="ic" style="background:#064e3b">🛒</div><div><b>Supermercados</b><small>Comparador de precios y lista de la compra</small></div><span class="lk">›</span></a>
+<button class="c" id="bp"><div class="ic" style="background:#1e3a8a">💶</div><div><b>Presupuesto mensual</b><small id="sp">Tus gastos · pide contraseña</small></div><span class="lk" id="lk">🔒</span></button>
+<form id="pw" autocomplete="on"><p>Escribe tu contraseña para ver tus gastos.</p>
+<input type="text" name="username" autocomplete="username" value="presupuesto" style="display:none">
+<input type="password" id="p" autocomplete="current-password" placeholder="Contraseña" enterkeyhint="go">
+<label><input type="checkbox" id="rm" checked> Recordarme en este dispositivo</label>
+<button class="b" id="go" type="submit">Entrar</button><div class="er" id="er"></div></form>
+<button class="so" id="so" style="display:none">Cerrar sesión</button>
+</div>
 <script>
-function icon(){try{var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d');x.fillStyle='#0b1f3a';x.fillRect(0,0,180,180);var cs=['#38bdf8','#34d399','#facc15'],hs=[50,80,115];for(var i=0;i<3;i++){x.fillStyle=cs[i];x.fillRect(36+i*36,140-hs[i],28,hs[i]);}x.fillStyle='#fff';x.fillRect(30,148,120,6);var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l);}catch(e){}}
-icon();
+var B=function(b){var s='';new Uint8Array(b).forEach(function(c){s+=String.fromCharCode(c);});return btoa(s);};
+var U8=function(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;};
+function dk(pw,salt){var e=new TextEncoder();return crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
+
 (function(){
-var EXEC='https://script.google.com/macros/s/AKfycbwNVQoKq0nZMswGaHzhcAL2yk-KTD3syJ9ZaO8aUgB7LpzfYkHx_y6u0wvkJKafcU7bpw/exec';
-var CK='ph';
-var m=document.getElementById('m');
-var k=(location.hash.match(/k=([^&]+)/)||[])[1];
-try{if(k)localStorage.setItem('pk',k);else k=localStorage.getItem('pk');}catch(e){}
-if(!k){m.textContent='Falta la clave en el enlace.';return;}
-var RUV=location.href.split('#')[0]+'#k='+k;
-function fix(h){return h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(RUV)+';').replace('top.location.href=RU','__ref(this)');}
-function ref(b){try{b.textContent='Actualizando…';b.disabled=true;}catch(e){}fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&fr=1&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();}).then(function(h){if(h.indexOf('var D=')<0)throw 0;try{localStorage.setItem(CK,h);}catch(e){}show(h);}).catch(function(){try{b.textContent='Sin conexión · reintentar';b.disabled=false;}catch(e){}});}
-function show(h){document.open();document.write(fix(h));document.close();window.__ref=ref;icon();}
-function get(){return fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();});}
-window.__ref=ref;
-var cached=null;try{cached=localStorage.getItem(CK);}catch(e){}
-if(cached&&cached.indexOf('var D=')>=0){
- show(cached);
- get().then(function(h){
-  if(h.indexOf('var D=')<0)return;
-  try{localStorage.setItem(CK,h);}catch(e){}
-  var sh=document.getElementById('sh');
-  if(h!==cached&&!(sh&&sh.className==='on'))show(h);
- }).catch(function(){});
-}else{
- get().then(function(h){
-  if(h.indexOf('var D=')<0){m.textContent='Acceso denegado o sin datos.';return;}
-  try{localStorage.setItem(CK,h);}catch(e){}
-  show(h);
- }).catch(function(){m.textContent='No se pudo cargar. Revisa la conexión y vuelve a intentarlo.';});
-}
+var h=location.hash.match(/k=([^&]+)/);
+if(h){location.replace('presupuesto.html'+location.hash);return;}
+function getU(){try{return JSON.parse(localStorage.getItem('hub_u')||sessionStorage.getItem('hub_u')||'null');}catch(e){return null;}}
+var u=getU();
+function paint(){u=getU();document.getElementById('lk').textContent=u?'›':'🔒';document.getElementById('so').style.display=u?'block':'none';document.getElementById('sp').textContent=u?('Sesión de '+u.n):'Tus gastos · pide contraseña';document.getElementById('h').textContent=u?('Hola, '+u.n):'Mis apps';}
+paint();
+document.getElementById('bp').onclick=function(){if(getU()){location.href='presupuesto.html';return;}var f=document.getElementById('pw');f.className='on';setTimeout(function(){document.getElementById('p').focus();},50);};
+document.getElementById('so').onclick=function(){try{localStorage.removeItem('hub_u');sessionStorage.removeItem('hub_u');localStorage.removeItem('ph');localStorage.removeItem('pk');}catch(e){}paint();};
+document.getElementById('pw').onsubmit=function(ev){
+ ev.preventDefault();var er=document.getElementById('er'),go=document.getElementById('go'),pw=document.getElementById('p').value;
+ if(!pw){er.textContent='Escribe la contraseña.';return;}
+ if(!window.crypto||!crypto.subtle){er.textContent='Este navegador no permite el cifrado. Abre la página con https.';return;}
+ go.disabled=true;er.textContent='Comprobando…';
+ fetch('users.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(L){
+  var i=0;
+  function next(){
+   if(i>=L.length){er.textContent='Contraseña incorrecta.';go.disabled=false;return;}
+   var b=L[i++];
+   dk(pw,U8(b.s)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:U8(b.iv)},k,U8(b.ct));}).then(function(pt){
+    var d=JSON.parse(new TextDecoder().decode(pt));
+    var prev=null;try{prev=localStorage.getItem('hub_last');}catch(e){}
+    if(prev!==d.n){try{localStorage.removeItem('ph');localStorage.removeItem('pk');}catch(e){}}
+    try{localStorage.setItem('hub_last',d.n);localStorage.removeItem('hub_u');sessionStorage.removeItem('hub_u');
+     (document.getElementById('rm').checked?localStorage:sessionStorage).setItem('hub_u',JSON.stringify(d));}catch(e){}
+    location.href='presupuesto.html';
+   },next);
+  }
+  next();
+ }).catch(function(){er.textContent='No se pudo cargar. Revisa la conexión.';go.disabled=false;});
+};
 })();
 </script></body></html>
