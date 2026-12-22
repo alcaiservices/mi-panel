@@ -1,56 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mi cuenta</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b1f3a">
-<style>
-*{box-sizing:border-box}html,body{margin:0;background:#0b1f3a;color:#e2e8f0;font:16px -apple-system,system-ui,sans-serif}
-.w{max-width:480px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 18px 50px}h1{font-size:24px;margin:14px 0 6px}p{color:#9fb3d1;font-size:15px;margin:0 0 14px;line-height:1.4}
-a{color:#7dd3fc;text-decoration:none;font-size:14px}label{display:block;font-size:14px;color:#cbd5e1;margin:14px 0 5px}
-input{width:100%;height:46px;border-radius:12px;border:1px solid #274873;background:#10294c;color:#fff;font-size:16px;padding:0 12px}
-.b{width:100%;height:48px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;margin-top:18px}.b:disabled{opacity:.6}
-.er{color:#fca5a5;font-size:14px;margin-top:10px;min-height:18px}.v{display:none}.v.on{display:block}
-</style></head><body><div class="w"><a href="index.html">‹ Inicio</a>
-<form class="v" id="alta"><h1>Crea tu cuenta</h1><p>Elige una contraseña que no uses en otro sitio. Te llegará un correo para confirmar.</p>
-<label for="n">Tu nombre</label><input id="n" autocomplete="given-name" maxlength="60" required>
-<label for="e">Correo</label><input id="e" type="email" autocomplete="username" required>
-<label for="p1">Contraseña (mínimo 10 caracteres)</label><input id="p1" type="password" autocomplete="new-password" minlength="10" required>
-<label for="p2">Repite la contraseña</label><input id="p2" type="password" autocomplete="new-password" minlength="10" required>
-<button class="b">Crear cuenta</button><div class="er" role="alert"></div></form>
-<form class="v" id="rec"><h1>Recuperar contraseña</h1><p>Te mandamos un enlace para poner una nueva.</p>
-<label for="re">Correo</label><input id="re" type="email" autocomplete="username" required>
-<button class="b">Enviar enlace</button><div class="er" role="alert"></div></form>
-<form class="v" id="nueva"><h1>Contraseña nueva</h1><p>Escríbela dos veces.</p>
-<label for="q1">Contraseña (mínimo 10 caracteres)</label><input id="q1" type="password" autocomplete="new-password" minlength="10" required>
-<label for="q2">Repite la contraseña</label><input id="q2" type="password" autocomplete="new-password" minlength="10" required>
-<button class="b">Guardar</button><div class="er" role="alert"></div></form>
-<div class="v" id="msg"><h1 id="mt"></h1><p id="mp"></p><a class="b" style="display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff" href="index.html">Ir al inicio</a></div>
-</div><script>
-(function(){
-var SB='https://nogbwbhbwqjhsuymscwg.supabase.co',PK='sb_publishable_huJMBkcTIf7OBwco99YXAA_c1-ErFlI',EXEC='https://script.google.com/macros/s/AKfycbwNVQoKq0nZMswGaHzhcAL2yk-KTD3syJ9ZaO8aUgB7LpzfYkHx_y6u0wvkJKafcU7bpw/exec';
-var $=function(i){return document.getElementById(i);};
-function ver(i){['alta','rec','nueva','msg'].forEach(function(x){$(x).className=x===i?'v on':'v';});}
-function msg(t,p){$('mt').textContent=t;$('mp').textContent=p;ver('msg');}
-function trad(j){var c=(j&&(j.error_code||j.code||''))+'',m=(j&&(j.msg||j.message||j.error_description))||'';
- if(c==='email_address_not_authorized')return 'De momento solo se pueden mandar correos a la dirección de la cuenta de Supabase.';
- if(c.indexOf('rate_limit')>=0)return 'Demasiados correos seguidos. Espera una hora y prueba otra vez.';
- if(c==='weak_password')return 'Contraseña demasiado débil. Prueba con otra más larga.';
- if(c==='same_password')return 'Esa ya es tu contraseña actual.';
- return 'No se pudo completar. '+m;}
-function api(met,ruta,cuerpo,tok){var h={apikey:PK,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;
- return fetch(SB+ruta,{method:met,headers:h,body:JSON.stringify(cuerpo)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw j;return j;});});}
-function enviar(f,fn){$(f).onsubmit=function(ev){ev.preventDefault();var er=$(f).querySelector('.er'),b=$(f).querySelector('button');er.textContent='';
- var pr=fn(er);if(!pr)return;b.disabled=true;pr.catch(function(j){er.textContent=j instanceof TypeError?'Sin conexión. Prueba otra vez.':trad(j);}).then(function(){b.disabled=false;});};}
-var volver='?redirect_to='+encodeURIComponent('https://alcaiservices.github.io/mi-panel/cuenta.html');
-var h=new URLSearchParams(location.hash.slice(1)),k=h.get('k'),tok=h.get('access_token'),tipo=h.get('type');
-if(tok||h.get('error'))history.replaceState(null,'',location.pathname);
-if(h.get('error'))msg('El enlace no vale','Ha caducado o ya se usó. Pide otro desde «He olvidado mi contraseña».');
-else if(tok&&tipo==='recovery')ver('nueva');
-else if(tok)msg('Cuenta confirmada','Ya puedes entrar en el presupuesto con tu correo y tu contraseña.');
-else if(k)ver('alta');else ver('rec');
-enviar('alta',function(er){if($('p1').value!==$('p2').value){er.textContent='Las contraseñas no coinciden.';return;}
- return api('POST','/auth/v1/signup'+volver,{email:$('e').value.trim(),password:$('p1').value,data:{nombre:$('n').value.trim(),exec_url:EXEC,clave:k}}).then(function(){$('p1').value=$('p2').value='';msg('Mira tu correo','Abre el enlace que te hemos mandado para confirmar la cuenta. Si no llega, revisa el correo no deseado.');});});
-enviar('rec',function(){return api('POST','/auth/v1/recover'+volver,{email:$('re').value.trim()}).then(function(){msg('Mira tu correo','Si esa cuenta existe, te llegará un enlace para poner una contraseña nueva.');});});
-enviar('nueva',function(er){if($('q1').value!==$('q2').value){er.textContent='Las contraseñas no coinciden.';return;}
- return api('PUT','/auth/v1/user',{password:$('q1').value},tok).then(function(){$('q1').value=$('q2').value='';msg('Contraseña guardada','Ya puedes entrar con ella.');});});
-})();
-</script></body></html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://nogbwbhbwqjhsuymscwg.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eef1f6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mis apps">
+<link rel="stylesheet" href="app.css?v=1">
+<title>Mi cuenta</title></head><body><main class="w s"><a class="l" href="index.html">‹ Inicio</a>
+<form id="rec" hidden><h1>Recuperar contraseña</h1><p class="mut">Te mandamos un enlace para poner una nueva.</p><label class="t" for="re">Correo</label><input class="in" id="re" type="email" autocomplete="username" required><div class="er" role="alert"></div><button class="btn p f">Enviar enlace</button></form>
+<form id="nue" hidden><h1>Contraseña nueva</h1><label class="t" for="q1">Contraseña (mínimo 10 caracteres)</label><input class="in" id="q1" type="password" autocomplete="new-password" minlength="10" required><label class="t" for="q2">Repite la contraseña</label><input class="in" id="q2" type="password" autocomplete="new-password" minlength="10" required><div class="er" role="alert"></div><button class="btn p f">Guardar</button></form>
+<div id="msg" hidden><h1 id="mt"></h1><p id="mp"></p><a class="l" href="index.html?entrar">Iniciar sesión ›</a></div>
+</main><script src="sb.js?v=1"></script><script src="cuenta.js?v=1"></script></body></html>

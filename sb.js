@@ -1,0 +1,25 @@
+// Conexión con Supabase. La clave pública no da acceso a nada: los permisos los aplica la base de datos (RLS).
+var SB=(function(){
+var U='https://nogbwbhbwqjhsuymscwg.supabase.co',K='sb_publishable_huJMBkcTIf7OBwco99YXAA_c1-ErFlI',N='hub_s',vuelo=null;
+try{['ph','pk','hub_u','hub_last'].forEach(function(x){localStorage.removeItem(x);});sessionStorage.removeItem('hub_u');}catch(e){}
+function donde(){return localStorage.getItem(N)?localStorage:sessionStorage;}
+function ses(){try{return JSON.parse(localStorage.getItem(N)||sessionStorage.getItem(N)||'null');}catch(e){return null;}}
+function fin(){localStorage.removeItem(N);sessionStorage.removeItem(N);}
+function guarda(j,st){st.setItem(N,JSON.stringify({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000}));}
+async function pide(met,ruta,cuerpo,cab){var r=await fetch(U+ruta,{method:met,headers:Object.assign({apikey:K,'Content-Type':'application/json'},cab||{}),body:cuerpo===undefined?undefined:JSON.stringify(cuerpo),cache:'no-store',credentials:'omit'});
+ var t=await r.text(),j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+ if(!r.ok){var er=new Error((j&&(j.msg||j.message))||'Error');er.st=r.status;er.c=(j&&(j.error_code||j.code))||'';throw er;}return j;}
+async function renueva(viejo){var s=ses();if(!s)throw Object.assign(new Error('sesion'),{st:401});if(s.a!==viejo)return s.a;
+ try{var j=await pide('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:s.r});guarda(j,donde());return j.access_token;}
+ catch(e){if(e.st===400||e.st===401||e.st===403){fin();e.st=401;}throw e;}}
+async function token(fuerza){var s=ses();if(!s)throw Object.assign(new Error('sesion'),{st:401});if(!fuerza&&s.x-Date.now()>60000)return s.a;
+ if(!vuelo){var f=function(){return renueva(s.a);};vuelo=(navigator.locks?navigator.locks.request('hub_s',f):f()).finally(function(){vuelo=null;});}return vuelo;}
+async function datos(met,ruta,cuerpo,cab){var t=await token();var h=function(t){return Object.assign({Authorization:'Bearer '+t},cab||{});};
+ try{return await pide(met,'/rest/v1/'+ruta,cuerpo,h(t));}catch(e){if(e.st!==401)throw e;return pide(met,'/rest/v1/'+ruta,cuerpo,h(await token(true)));}}
+return {hay:function(){return !!ses();},pide:pide,datos:datos,
+ entra:async function(m,p,rec){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:m,password:p});fin();guarda(j,rec?localStorage:sessionStorage);},
+ sal:async function(){var s=ses();fin();if(s)try{await pide('POST','/auth/v1/logout?scope=local',{},{Authorization:'Bearer '+s.a});}catch(e){}},
+ vuelta:'?redirect_to='+encodeURIComponent('https://alcaiservices.github.io/mi-panel/cuenta.html'),
+ dime:function(e){if(e instanceof TypeError)return 'Sin conexión. Prueba otra vez.';var m={email_not_confirmed:'Falta confirmar la cuenta desde el correo que te llegó.',invalid_credentials:'Correo o contraseña incorrectos.',user_already_exists:'Ese correo ya tiene cuenta. Inicia sesión.',email_exists:'Ese correo ya tiene cuenta. Inicia sesión.',email_address_invalid:'Revisa el correo, no parece válido.',weak_password:'Contraseña demasiado débil. Usa una más larga.',same_password:'Esa ya es tu contraseña actual.',email_address_not_authorized:'Ese correo todavía no está invitado.',unexpected_failure:'Ese correo todavía no está invitado.',over_email_send_rate_limit:'Demasiados correos seguidos. Espera una hora.'};
+  return m[e.c]||(e.st===429?'Demasiados intentos. Espera un poco.':'No se pudo completar. Prueba más tarde.');}};
+})();

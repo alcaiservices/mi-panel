@@ -1,45 +1,16 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Presupuesto</title>
-<meta name="theme-color" content="#0b1f3a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Presupuesto">
-<style>html,body{margin:0;height:100%;background:#0b1f3a;color:#cbd5e1;font:16px -apple-system,system-ui,sans-serif}#m{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:24px}</style>
-</head><body><div id="m">Cargando…</div>
-<script>
-function icon(){try{var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d');x.fillStyle='#0b1f3a';x.fillRect(0,0,180,180);var cs=['#38bdf8','#34d399','#facc15'],hs=[50,80,115];for(var i=0;i<3;i++){x.fillStyle=cs[i];x.fillRect(36+i*36,140-hs[i],28,hs[i]);}x.fillStyle='#fff';x.fillRect(30,148,120,6);var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l);}catch(e){}}
-icon();
-(function(){
-var DEF='https://script.google.com/macros/s/AKfycbwNVQoKq0nZMswGaHzhcAL2yk-KTD3syJ9ZaO8aUgB7LpzfYkHx_y6u0wvkJKafcU7bpw/exec';
-var U=null;try{U=JSON.parse(localStorage.getItem('hub_u')||sessionStorage.getItem('hub_u')||'null');}catch(e){}
-var EXEC=(U&&U.e)||DEF;
-var CK='ph';
-var m=document.getElementById('m');
-var k=(location.hash.match(/k=([^&]+)/)||[])[1];
-try{if(k){localStorage.setItem('pk',k);}else if(U&&U.k){k=U.k;}else{k=localStorage.getItem('pk');}}catch(e){}
-if(!k){location.replace('index.html');return;}
-var RUV=location.href.split('#')[0]+'#k='+k;
-function fix(h){h=h.replace(/<body[^>]*>/,function(b){return b+'<a href="index.html" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9;background:#16325a;color:#e2e8f0;text-decoration:none;font:600 13px -apple-system,system-ui,sans-serif;padding:8px 12px;border-radius:18px;opacity:.92">‹ Inicio</a>';});return h.replace(/var RU=[^\n]*;/,'var RU='+JSON.stringify(RUV)+';').replace('top.location.href=RU','__ref(this)');}
-function ref(b){try{b.textContent='Actualizando…';b.disabled=true;}catch(e){}fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&fr=1&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();}).then(function(h){if(h.indexOf('var D=')<0)throw 0;try{localStorage.setItem(CK,h);}catch(e){}show(h);}).catch(function(){try{b.textContent='Sin conexión · reintentar';b.disabled=false;}catch(e){}});}
-function show(h){document.open();document.write(fix(h));document.close();window.__ref=ref;icon();}
-function get(){return fetch(EXEC+'?k='+encodeURIComponent(k)+'&m=h&t='+Date.now(),{credentials:'omit',cache:'no-store'}).then(function(r){return r.text();});}
-window.__ref=ref;
-var cached=null;try{cached=localStorage.getItem(CK);}catch(e){}
-if(cached&&cached.indexOf('var D=')>=0){
- show(cached);
- get().then(function(h){
-  if(h.indexOf('var D=')<0)return;
-  try{localStorage.setItem(CK,h);}catch(e){}
-  var sh=document.getElementById('sh');
-  if(h!==cached&&!(sh&&sh.className==='on'))show(h);
- }).catch(function(){});
-}else{
- get().then(function(h){
-  if(h.indexOf('var D=')<0){m.textContent='Acceso denegado o sin datos.';return;}
-  try{localStorage.setItem(CK,h);}catch(e){}
-  show(h);
- }).catch(function(){m.textContent='No se pudo cargar. Revisa la conexión y vuelve a intentarlo.';});
-}
-})();
-</script></body></html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://nogbwbhbwqjhsuymscwg.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eef1f6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mis apps">
+<link rel="stylesheet" href="app.css?v=1">
+<title>Presupuesto</title></head><body><main class="w"><div id="pan"><p class="mut" id="car" role="status">Cargando…</p></div><div id="inf"></div></main>
+<button class="fab" id="fab" aria-label="Añadir movimiento" hidden>+</button>
+<dialog id="dm" aria-labelledby="dt"><form id="fm" method="dialog"><h2 id="dt"></h2><div class="seg" style="margin-top:12px" role="tablist"><button type="button" role="tab" id="tg">Gasto</button><button type="button" role="tab" id="tn">Ingreso</button></div>
+<div class="two"><div><label class="t" for="fi">Importe (€)</label><input class="in" id="fi" inputmode="decimal" placeholder="0,00" autocomplete="off"></div><div><label class="t" for="ff">Fecha</label><input class="in" id="ff" type="date"></div></div>
+<label class="t" for="fd">Comercio o concepto</label><input class="in" id="fd" maxlength="120" autocomplete="off"><label class="t" for="fc">Categoría</label><select class="in" id="fc"></select>
+<label class="ck" id="lr"><input type="checkbox" id="fr"> Usar siempre esta categoría para este comercio</label>
+<div class="er" id="fe" role="alert"></div><div class="ac"><button type="button" class="btn d" id="fx">Eliminar</button><button type="button" class="btn g" id="fn">Cancelar</button><button type="button" class="btn p" id="fg">Guardar</button></div></form></dialog>
+<dialog id="dc" aria-labelledby="ct"><h2 id="ct">¿Seguro que quieres borrarlo?</h2><p id="cd"></p><p class="mut">Esta acción no se puede deshacer.</p><div class="er" id="ce" role="alert"></div><div class="ac"><button class="btn g" id="cn">No, volver</button><button class="btn d" id="cs">Sí, borrar</button></div></dialog>
+<dialog id="da" aria-labelledby="at"><h2 id="at">Ajustes</h2><div id="ab"></div><div class="er" id="ae" role="alert"></div><div class="ac"><button class="btn g" id="an">Cancelar</button><button class="btn p" id="ag">Guardar</button></div></dialog>
+<script src="sb.js?v=1"></script><script src="panel.js?v=1"></script></body></html>
