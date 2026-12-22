@@ -5,10 +5,8 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eef1f6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mis apps">
 <link rel="stylesheet" href="app.css?v=2">
 <title>Mis apps</title></head><body><main class="w s">
-<h1 id="h">Mis apps</h1><p class="mut">Elige qué quieres abrir</p>
-<a class="app" href="super.html"><i>🛒</i><div><b>Supermercados</b><span class="mut">Precios y lista de la compra</span></div><span>›</span></a>
-<button class="app" id="bp"><i>💶</i><div><b>Presupuesto</b><span class="mut" id="sp">Inicia sesión o crea tu cuenta</span></div><span id="lk">🔒</span></button>
-<div class="card" id="ac" style="margin-top:12px" hidden>
+<section id="en" hidden><h1>Mis apps</h1><p class="mut">Inicia sesión o crea tu cuenta para entrar</p>
+<div class="card" id="ac" style="margin-top:12px">
 <div class="seg" role="tablist"><button type="button" role="tab" id="ti" aria-selected="true">Iniciar sesión</button><button type="button" role="tab" id="tc" aria-selected="false">Crear cuenta</button></div>
 <form id="fi"><label class="t" for="m">Correo</label><input class="in" type="email" id="m" autocomplete="username" required>
 <label class="t" for="p">Contraseña</label><input class="in" type="password" id="p" autocomplete="current-password" required>
@@ -20,5 +18,10 @@
 <label class="t" for="c2">Repite la contraseña</label><input class="in" type="password" id="c2" autocomplete="new-password" minlength="10" required>
 <div class="er" role="alert"></div><button class="btn p f">Crear cuenta</button></form>
 <p id="ok" role="status" hidden>Cuenta creada. Abre el correo que te hemos mandado para confirmarla y después inicia sesión. Si no lo ves, mira en no deseado.</p></div>
-<button class="lk" id="so" style="margin-top:14px" hidden>Cerrar sesión</button>
-</main><script src="sb.js?v=1"></script><script src="inicio.js?v=1"></script></body></html>
+</section>
+<section id="ap" hidden><h1 id="h" tabindex="-1" style="outline:none">Mis apps</h1><p class="mut">Elige qué quieres abrir</p>
+<a class="app" href="presupuesto.html"><i>💶</i><div><b>Presupuesto</b><span class="mut">Tus ingresos y gastos</span></div><span>›</span></a>
+<a class="app" href="super.html"><i>🛒</i><div><b>Supermercados</b><span class="mut">Precios y lista de la compra</span></div><span>›</span></a>
+<button class="lk" id="so" style="margin-top:14px">Cerrar sesión</button></section>
+<noscript><p>Activa JavaScript para entrar.</p></noscript>
+</main><script src="sb.js?v=1"></script><script src="inicio.js?v=2"></script></body></html>
