@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i);},MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-var IC={'Supermercado':'🛒','Restaurantes y bares':'🍽️','Transporte y vehículo':'🚗','Vivienda':'🏠','Suministros':'💡','Salud':'🩺','Ropa y cuidado personal':'👕','Tecnología y hogar':'🖥️','Ocio y entradas':'🎟️','Suscripciones y formación':'🎓','Gym':'🏋️','Regalos':'🎁','Lego y coleccionismo':'🧱','Viajes':'✈️','IRPF e impuestos':'🏛️','Otros':'📦','Sueldo':'💼','Otros ingresos':'➕'};
+var IC={'Hogar':'🛋️','Celebraciones':'🎂','Supermercado':'🛒','Restaurantes y bares':'🍽️','Transporte y vehículo':'🚗','Vivienda':'🏠','Suministros':'💡','Salud':'🩺','Ropa y cuidado personal':'👕','Tecnología y hogar':'🖥️','Ocio y entradas':'🎟️','Suscripciones y formación':'🎓','Gym':'🏋️','Regalos':'🎁','Lego y coleccionismo':'🧱','Viajes':'✈️','IRPF e impuestos':'🏛️','Otros':'📦','Sueldo':'💼','Otros ingresos':'➕'};
 var M=[],L=[],F=[],nom='',hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date()),cur=hoy.slice(0,7),fil='',busca='',todos=false,ed=null,tipo='Gasto',R=[],aho=0;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function eur(n){return (n<0?'−':'')+Math.abs(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';}
@@ -101,7 +101,7 @@ $('fg').onclick=async function(){var v=num($('fi').value),d=$('fd').value.trim()
  b.disabled=true;$('fe').textContent='';var o={fecha:$('ff').value,tipo:tipo,importe:v,descripcion:d||(tipo==='Gasto'?'Gasto manual':'Ingreso manual'),categoria:$('fc').value},q='select=id,fecha,tipo,importe,descripcion,categoria',R={Prefer:'return=representation'};
  try{var r=await SB.datos(ed?'PATCH':'POST','movimientos?'+(ed?'id=eq.'+ed.id+'&':'')+q,o,R);if(!r||!r.length)throw new Error('vacio');var n=norma(r[0]);M=M.filter(function(m){return m.id!==n.id;});M.push(n);
   if($('fr').checked&&d.length>1)await SB.datos('POST','reglas',{patron:d,categoria:o.categoria});$('dm').close();pinta();}catch(e){falla(e,'fe');}b.disabled=false;};
-$('fk').onclick=function(){try{sessionStorage.setItem('reparte',JSON.stringify({id:ed.id,concepto:ed.descripcion,importe:ed.importe,fecha:ed.fecha}));}catch(e){}location.href='compartidos.html';};
+$('fk').onclick=function(){try{sessionStorage.setItem('reparte',JSON.stringify({id:ed.id,concepto:ed.descripcion,importe:ed.importe,fecha:ed.fecha,categoria:ed.categoria}));}catch(e){}location.href='compartidos.html';};
 $('fx').onclick=function(){$('cd').textContent=ed.descripcion+' · '+eur(ed.importe);$('ce').textContent='';$('dc').showModal();};$('cn').onclick=function(){$('dc').close();};
 $('cs').onclick=async function(){this.disabled=true;try{await SB.datos('DELETE','movimientos?id=eq.'+ed.id);M=M.filter(function(m){return m.id!==ed.id;});$('dc').close();$('dm').close();pinta();}catch(e){falla(e,'ce');}this.disabled=false;};
 // --- ajustes
