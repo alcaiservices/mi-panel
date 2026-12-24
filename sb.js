@@ -1,4 +1,6 @@
 // Conexión con Supabase. La clave pública no da acceso a nada: los permisos los aplica la base de datos (RLS).
+// nadie puede meter esta página dentro de otra para engañar a quien la usa
+if(window.top!==window.self){document.documentElement.style.display='none';throw new Error('marco');}
 var SB=(function(){
 var U='https://nogbwbhbwqjhsuymscwg.supabase.co',K='sb_publishable_huJMBkcTIf7OBwco99YXAA_c1-ErFlI',N='hub_s',vuelo=null;
 try{['ph','pk','hub_u','hub_last'].forEach(function(x){localStorage.removeItem(x);});sessionStorage.removeItem('hub_u');}catch(e){}
@@ -21,8 +23,9 @@ async function correo(){var t=await token(),p=t.split('.')[1].replace(/-/g,'+').
 return {hay:function(){return !!ses();},yo:yo,correo:correo,olvida:fin,
  confirma:async function(p){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:await correo(),password:p});guarda(j,donde());},pide:pide,datos:datos,
  entra:async function(m,p,rec){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:m,password:p});fin();guarda(j,rec?localStorage:sessionStorage);},
+ salTodos:async function(){await pide('POST','/auth/v1/logout?scope=global',{},{Authorization:'Bearer '+await token()});fin();},
  sal:async function(){var s=ses();fin();if(s)try{await pide('POST','/auth/v1/logout?scope=local',{},{Authorization:'Bearer '+s.a});}catch(e){}},
  vuelta:'?redirect_to='+encodeURIComponent('https://alcaiservices.github.io/mi-panel/cuenta.html'),
- dime:function(e){if(e instanceof TypeError)return 'Sin conexión. Prueba otra vez.';var m={email_not_confirmed:'Falta confirmar la cuenta desde el correo que te llegó.',invalid_credentials:'Correo o contraseña incorrectos.',user_already_exists:'Ese correo ya tiene cuenta. Inicia sesión.',email_exists:'Ese correo ya tiene cuenta. Inicia sesión.',email_address_invalid:'Revisa el correo, no parece válido.',weak_password:'Contraseña demasiado débil. Usa una más larga.',same_password:'Esa ya es tu contraseña actual.',email_address_not_authorized:'Ese correo todavía no está invitado.',P0001:'No se ha podido hacer. Revisa los datos.',unexpected_failure:'Ese correo todavía no está invitado.',over_email_send_rate_limit:'Demasiados correos seguidos. Espera una hora.'};
+ dime:function(e){if(e instanceof TypeError)return 'Sin conexión. Prueba otra vez.';if(/limite_alcanzado/.test(e.message||''))return 'Has llegado al máximo permitido.';var m={email_not_confirmed:'Falta confirmar la cuenta desde el correo que te llegó.',invalid_credentials:'Correo o contraseña incorrectos.',user_already_exists:'Ese correo ya tiene cuenta. Inicia sesión.',email_exists:'Ese correo ya tiene cuenta. Inicia sesión.',email_address_invalid:'Revisa el correo, no parece válido.',weak_password:'Contraseña demasiado débil. Usa una más larga.',same_password:'Esa ya es tu contraseña actual.',email_address_not_authorized:'Ese correo todavía no está invitado.',P0001:'No se ha podido hacer. Revisa los datos.',unexpected_failure:'Ese correo todavía no está invitado.',over_email_send_rate_limit:'Demasiados correos seguidos. Espera una hora.'};
   return m[e.c]||(e.st===429?'Demasiados intentos. Espera un poco.':'No se pudo completar. Prueba más tarde.');}};
 })();
