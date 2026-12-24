@@ -1,6 +1,6 @@
 (function(){
 // Atajo para iOS 27 (lleva la automatización dentro) y para iOS 26 o anterior (la automatización se crea a mano)
-var ENL={n:'https://www.icloud.com/shortcuts/726936c598504dc5845d609e2410ddeb',v:'https://www.icloud.com/shortcuts/726936c598504dc5845d609e2410ddeb'};
+var ENL={n:'https://www.icloud.com/shortcuts/cea517311cfb4ee9ac4fa587d0290e89',v:'https://www.icloud.com/shortcuts/726936c598504dc5845d609e2410ddeb'};
 var $=function(i){return document.getElementById(i);},E={hay:false},clave='',reloj=0,ver='',n=0,repaso=false,primera=true;
 if(!SB.hay()){location.replace('index.html?entrar');return;}
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);$('no').hidden=ios;
@@ -15,7 +15,7 @@ var P={
  ver:{t:'¿Qué iPhone tienes?',d:gr(TEL),q:'Los pasos cambian según la versión. Mírala en <b>Ajustes → General → Información</b>, donde pone <b>Versión de iOS</b>.'},
  clave:{t:'Crea tu clave',d:gr(LLA),q:'Es lo que une tu iPhone con tu cuenta. Se copia sola y la pegarás dentro de un momento.',a:'No se la pases a nadie: sus gastos entrarían en tu cuenta.'},
  inst:{t:'Instala el atajo',d:tel(ti+'<div class="bt o">Añadir atajo</div>'),q:'Pulsa el botón de abajo. Si sale una página de Apple, toca <b>Obtener atajo</b>. Después toca <b>Añadir atajo</b>.'},
- pega:{t:'Pega tu clave',d:tel('<h3>Apuntar pago</h3><div class="ca"><b>Pega aquí tu clave</b><div class="hu"><span class="pe o">Pegar</span></div></div>'),q:'Al añadirlo te pedirá la clave. Deja el dedo sobre el hueco, toca <b>Pegar</b> y acepta. Luego vuelve aquí.',a:'Si el hueco ya trae algo escrito, bórralo antes.'},
+ pega:{t:'Pega tu clave',d:tel('<h3>Apuntar pago</h3><div class="ca"><b>Pega aquí tu clave</b><div class="hu"><span class="pe o">Pegar</span></div></div>'),q:'Al añadirlo te pedirá la clave. Deja el dedo sobre el hueco, toca <b>Pegar</b> y acepta. Luego vuelve aquí.',a:'¿No te la ha pedido? En Atajos, deja el dedo sobre Apuntar pago, toca Editar y pégala en el bloque amarillo Texto.'},
  prueba:{t:'Prueba la conexión',d:tel('<h3>Apuntar pago</h3><div class="ca">Este atajo quiere conectarse a internet<div class="bt o" style="margin:12px 0 0">Permitir siempre</div></div>'),q:'Se abrirá el atajo un momento. Si pregunta, elige <b>Permitir siempre</b> y vuelve aquí.'},
  enc:{t:'Enciende la automatización',d:tel('<div class="ts">‹</div><h3>Automatización</h3><div class="fi o">'+TAR+'<span>Apuntar pago<small>Al usar Cualquier tarjeta</small></span>'+SW+'</div>'),q:'En <b>Atajos</b>, toca la flecha <b>‹</b> hasta llegar a la primera pantalla y entra en <b>Automatización</b>. Enciende <b>Apuntar pago</b>.',a:'Llega apagada a propósito: Apple quiere que la enciendas tú.'},
  priv:{t:'Que funcione bloqueado',d:tel('<div class="ts">‹</div><h3>Privacidad</h3><div class="fi o"><i style="background:#3478f6;color:#fff">'+CAN+'</i><span>Permitir ejecución con el dispositivo bloqueado</span>'+SW+'</div><div class="inf o">i</div>'),q:'Deja el dedo sobre <b>Apuntar pago</b> y toca <b>Editar</b>. Toca la <b>ⓘ</b> de abajo, entra en <b>Privacidad</b> y enciende esta opción.'},
