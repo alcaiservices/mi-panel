@@ -17,7 +17,9 @@ async function token(fuerza){var s=ses();if(!s)throw Object.assign(new Error('se
 async function datos(met,ruta,cuerpo,cab){var t=await token();var h=function(t){return Object.assign({Authorization:'Bearer '+t},cab||{});};
  try{return await pide(met,'/rest/v1/'+ruta,cuerpo,h(t));}catch(e){if(e.st!==401)throw e;return pide(met,'/rest/v1/'+ruta,cuerpo,h(await token(true)));}}
 async function yo(){var t=await token(),p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(p)).sub;}
-return {hay:function(){return !!ses();},yo:yo,pide:pide,datos:datos,
+async function correo(){var t=await token(),p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(p)).email||'';}
+return {hay:function(){return !!ses();},yo:yo,correo:correo,olvida:fin,
+ confirma:async function(p){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:await correo(),password:p});guarda(j,donde());},pide:pide,datos:datos,
  entra:async function(m,p,rec){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:m,password:p});fin();guarda(j,rec?localStorage:sessionStorage);},
  sal:async function(){var s=ses();fin();if(s)try{await pide('POST','/auth/v1/logout?scope=local',{},{Authorization:'Bearer '+s.a});}catch(e){}},
  vuelta:'?redirect_to='+encodeURIComponent('https://alcaiservices.github.io/mi-panel/cuenta.html'),

@@ -28,6 +28,7 @@ envia('fi',async function(){await SB.entra($('m').value.trim(),$('p').value,$('r
 envia('fc',async function(){if($('c1').value!==$('c2').value)throw 'Las contraseñas no coinciden.';
  var j=await SB.pide('POST','/auth/v1/signup'+SB.vuelta,{email:$('cm').value.trim(),password:$('c1').value,data:{nombre:$('cn').value.trim()}}),u=j.user||j;
  if(u.identities&&!u.identities.length)throw 'Ese correo ya tiene cuenta. Inicia sesión.';
+ if(j.access_token){await SB.entra($('cm').value.trim(),$('c1').value,true);$('c1').value=$('c2').value='';if(inv()){location.href='compartidos.html';return;}await dentro();return;}
  $('c1').value=$('c2').value='';$('m').value=$('cm').value;$('fc').hidden=true;$('ok').hidden=false;$('t1').textContent='Ya casi está';$('t2').textContent='Falta confirmar tu correo';$('oi').focus();});
 window.addEventListener('pageshow',function(e){if(e.persisted){pinta();olas(L.dataset.m,0);}});pinta();if(L.hidden)olas('i',0);else intro();
 })();
