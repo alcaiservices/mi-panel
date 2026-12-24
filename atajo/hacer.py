@@ -38,7 +38,7 @@ atajo = {
                                     'tarjeta': compra('Card or Pass'), 'raw': {'Type': 'ExtensionInput'}})),
         accion('getvalueforkey', UUID=msg, WFGetDictionaryValueType='Value', WFDictionaryKey='mensaje',
                WFInput={'Value': sale(resp, 'Contenido de URL'), 'WFSerializationType': 'WFTextTokenAttachment'}),
-        accion('notification', WFNotificationActionTitle='Mis apps', WFNotificationActionBody=texto(sale(msg, 'Valor del diccionario'))),
+        accion('notification', WFNotificationActionTitle='Vidaria', WFNotificationActionBody=texto(sale(msg, 'Valor del diccionario'))),
     ],
 }
 open(sys.argv[1], 'wb').write(plistlib.dumps(atajo, fmt=plistlib.FMT_BINARY))
