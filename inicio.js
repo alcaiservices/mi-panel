@@ -25,7 +25,7 @@ $('so').onclick=async function(){await SB.sal();pinta();modo(false,true);};
 function envia(f,fn){$(f).onsubmit=async function(ev){ev.preventDefault();var er=$(f).querySelector('.er'),b=$(f).querySelector('.btn');er.textContent='';b.disabled=true;
  try{await fn();}catch(e){er.textContent=typeof e==='string'?e:SB.dime(e);var c=$(f);c.classList.remove('no');void c.offsetWidth;c.classList.add('no');}b.disabled=false;};}
 envia('fi',async function(){await SB.entra($('m').value.trim(),$('p').value,$('rm').checked);$('p').value='';if(inv()){location.href='compartidos.html';return;}await dentro();});
-envia('fc',async function(){if($('c1').value!==$('c2').value)throw 'Las contraseñas no coinciden.';
+envia('fc',async function(){if($('c1').value!==$('c2').value)throw 'Las contraseñas no coinciden.';if(await SB.filtrada($('c1').value))throw 'Esa contraseña aparece en filtraciones de internet. Elige otra que no uses en ningún sitio.';
  var j,u;try{j=await SB.pide('POST','/auth/v1/signup'+SB.vuelta,{email:$('cm').value.trim(),password:$('c1').value,data:{nombre:$('cn').value.trim()}});}catch(e){if(/confirmation email/i.test(e.message||''))throw 'No se ha podido enviar el correo de confirmación. Avisa a quien te pasó el enlace.';if(e.c==='P0001'||e.c==='unexpected_failure')throw 'No se ha podido crear la cuenta. Espera un minuto y prueba otra vez.';throw e;}u=j.user||j;
  if(u.identities&&!u.identities.length)throw 'Ese correo ya tiene cuenta. Inicia sesión.';
  if(j.access_token){await SB.entra($('cm').value.trim(),$('c1').value,true);$('c1').value=$('c2').value='';if(inv()){location.href='compartidos.html';return;}await dentro();return;}

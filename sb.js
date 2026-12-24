@@ -23,6 +23,8 @@ async function correo(){var t=await token(),p=t.split('.')[1].replace(/-/g,'+').
 return {hay:function(){return !!ses();},yo:yo,correo:correo,olvida:fin,
  confirma:async function(p){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:await correo(),password:p});guarda(j,donde());},pide:pide,datos:datos,
  entra:async function(m,p,rec){var j=await pide('POST','/auth/v1/token?grant_type=password',{email:m,password:p});fin();guarda(j,rec?localStorage:sessionStorage);},
+ // ¿sale esta contraseña en filtraciones conocidas? Se envían solo 5 letras de su huella, nunca la contraseña.
+ filtrada:async function(p){try{var h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p)),x=Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0');}).join('').toUpperCase(),c=new AbortController(),t=setTimeout(function(){c.abort();},4000),r=await fetch('https://api.pwnedpasswords.com/range/'+x.slice(0,5),{headers:{'Add-Padding':'true'},credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal});clearTimeout(t);if(!r.ok)return false;return (await r.text()).split('\n').some(function(l){var q=l.trim().split(':');return q[0]===x.slice(5)&&+q[1]>0;});}catch(e){return false;}},
  salTodos:async function(){await pide('POST','/auth/v1/logout?scope=global',{},{Authorization:'Bearer '+await token()});fin();},
  sal:async function(){var s=ses();fin();if(s)try{await pide('POST','/auth/v1/logout?scope=local',{},{Authorization:'Bearer '+s.a});}catch(e){}},
  vuelta:'?redirect_to='+encodeURIComponent('https://alcaiservices.github.io/mi-panel/cuenta.html'),
