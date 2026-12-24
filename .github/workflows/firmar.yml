@@ -1,0 +1,27 @@
+name: Firmar atajo (varios)
+on:
+  push:
+    paths: ['.github/workflows/firmar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  firma:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 atajo/hacer.py sin-firmar.shortcut
+          shortcuts sign --mode anyone --input sin-firmar.shortcut --output "atajo/Apuntar pago.shortcut"
+          ls -l atajo
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "atajo/Apuntar pago.shortcut"
+          git commit -m "Atajo firmado"
+          git push || true
