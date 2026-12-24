@@ -26,7 +26,7 @@ function envia(f,fn){$(f).onsubmit=async function(ev){ev.preventDefault();var er
  try{await fn();}catch(e){er.textContent=typeof e==='string'?e:SB.dime(e);var c=$(f);c.classList.remove('no');void c.offsetWidth;c.classList.add('no');}b.disabled=false;};}
 envia('fi',async function(){await SB.entra($('m').value.trim(),$('p').value,$('rm').checked);$('p').value='';if(inv()){location.href='compartidos.html';return;}await dentro();});
 envia('fc',async function(){if($('c1').value!==$('c2').value)throw 'Las contraseñas no coinciden.';
- var j=await SB.pide('POST','/auth/v1/signup'+SB.vuelta,{email:$('cm').value.trim(),password:$('c1').value,data:{nombre:$('cn').value.trim()}}),u=j.user||j;
+ var j,u;try{j=await SB.pide('POST','/auth/v1/signup'+SB.vuelta,{email:$('cm').value.trim(),password:$('c1').value,data:{nombre:$('cn').value.trim()}});}catch(e){if(/confirmation email/i.test(e.message||''))throw 'No se ha podido enviar el correo de confirmación. Avisa a quien te invitó.';if(e.c==='P0001'||e.c==='unexpected_failure')throw 'Ese correo todavía no está invitado. Pide a quien te pasó el enlace que lo añada.';throw e;}u=j.user||j;
  if(u.identities&&!u.identities.length)throw 'Ese correo ya tiene cuenta. Inicia sesión.';
  if(j.access_token){await SB.entra($('cm').value.trim(),$('c1').value,true);$('c1').value=$('c2').value='';if(inv()){location.href='compartidos.html';return;}await dentro();return;}
  $('c1').value=$('c2').value='';$('m').value=$('cm').value;$('fc').hidden=true;$('ok').hidden=false;$('t1').textContent='Ya casi está';$('t2').textContent='Falta confirmar tu correo';$('oi').focus();});
