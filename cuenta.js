@@ -3,7 +3,10 @@ var $=function(i){return document.getElementById(i);};
 function ver(i){['rec','nue','msg','mia'].forEach(function(x){$(x).hidden=x!==i;});}
 function msg(t,p){$('mt').textContent=t;$('mp').textContent=p;ver('msg');}
 var h=new URLSearchParams(location.hash.slice(1)),tok=h.get('access_token');if(location.hash)history.replaceState(null,'',location.pathname);
-if(h.get('error'))msg('El enlace no vale','Ha caducado o ya se usó. Pide otro desde «He olvidado mi contraseña».');
+var mal=function(){msg('El enlace no vale','Ha caducado o ya se usó. Si ya confirmaste la cuenta, entra sin más. Si no, pide otro desde «¿La has olvidado?».');};
+// los correos traen un código de un solo uso que se cambia aquí por la confirmación
+if(h.get('token_hash')){var ti=h.get('type')==='recovery'?'recovery':'email';msg('Un momento…',ti==='email'?'Estamos confirmando tu cuenta.':'Estamos comprobando el enlace.');SB.pide('POST','/auth/v1/verify',{type:ti,token_hash:h.get('token_hash')}).then(function(j){if(ti==='recovery'&&j&&j.access_token){tok=j.access_token;ver('nue');}else msg('Cuenta confirmada','Ya puedes entrar con tu correo y tu contraseña.');}).catch(function(e){if(e instanceof TypeError||e.st===429)msg('No se ha podido comprobar',SB.dime(e)+' Vuelve a abrir el enlace del correo.');else mal();});}
+else if(h.get('error'))mal();
 else if(tok&&h.get('type')==='recovery')ver('nue');else if(tok)msg('Cuenta confirmada','Ya puedes entrar con tu correo y tu contraseña.');else if(SB.hay()&&location.search!=='?olvidada'){ver('mia');SB.correo().then(function(c){$('ml').textContent=c;}).catch(function(){});}else ver('rec');
 function envia(f,fn){$(f).onsubmit=async function(ev){ev.preventDefault();var er=$(f).querySelector('.er'),b=$(f).querySelector('.btn');er.textContent='';b.disabled=true;try{await fn();}catch(e){er.textContent=typeof e==='string'?e:SB.dime(e);}b.disabled=false;};}
 envia('rec',async function(){await SB.pide('POST','/auth/v1/recover'+SB.vuelta,{email:$('re').value.trim()});msg('Mira tu correo','Si esa cuenta existe, te llegará un enlace para poner una contraseña nueva.');});
