@@ -113,3 +113,4 @@ body.ent{background:#fff}.ent .w{padding:0}.lg{min-height:100dvh;display:flex;fl
 .gru{display:flex;align-items:center;background:var(--card);border-radius:var(--r);margin-top:12px;padding-right:12px}.gru .app{margin:0;background:none;flex:1;min-width:0}.pap{background:#eef1f6;color:var(--bad)}.pap svg{width:22px;height:22px}
 .pap.sa{color:var(--ink)}
 .ofs{margin:0 -20px 4px;padding:4px 20px}.ofs button{background:#eef1f6}.ofs button[aria-pressed=true]{background:#0b7a43}
+.mod{display:flex;background:#e0e5ee;border-radius:22px;padding:3px}.mod button{display:flex;align-items:center;gap:6px;height:40px;border:0;border-radius:20px;background:none;color:var(--mut);font-weight:650;font-size:14px;padding:0 13px}.mod svg{width:20px;height:20px}.mod button[aria-pressed=true]{background:var(--blue);color:#fff}
