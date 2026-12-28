@@ -4,7 +4,7 @@ function gl(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null
 // el enlace de invitación lleva el código detrás de #, que no se envía a ningún servidor
 var hc=/^#u=([0-9a-f]{64})$/.exec(location.hash);if(hc)gl('inv',hc[1]);if(location.hash)history.replaceState(null,'',location.pathname);
 if(!SB.hay()){location.replace('index.html?entrar');return;}
-try{rep=JSON.parse(sessionStorage.getItem('reparte')||'null');sessionStorage.removeItem('reparte');}catch(e){}
+try{rep=JSON.parse(sessionStorage.getItem('reparte')||'null');sessionStorage.removeItem('reparte');}catch(e){}window.ocupado=!!rep;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function eur(c){var n=Math.abs(c)/100;return (c<0?'−':'')+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';}
 function num(v){var s=String(v).replace(/[€\s]/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN;}
