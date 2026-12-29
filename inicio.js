@@ -31,7 +31,7 @@ async function datos(){var v=++pide,d,yo,H=new Intl.DateTimeFormat('en-CA',{time
  await SB.datos('POST','rpc/poner_fijos',{}).catch(function(e){if(e.st===401)throw e;});
  var r=await Promise.all([SB.datos('GET','accesos?select=nombre'),todo('movimientos?select=id,tipo,importe&fecha=gte.'+H.slice(0,8)+'01&fecha=lt.'+f),SB.datos('GET','limites?select=limite'),todo('miembros?select=id,grupo,user_id'),todo('repartos?select=id,grupo,importe,paga,entre,partes')]);if(v!==pide||!SB.hay())return;
  var mi=r[3].filter(function(x){return x.user_id===yo;}),s=mi.length?[0,0]:null;mi.forEach(function(p){var t=0;r[4].forEach(function(x){if(x.grupo===p.grupo)t+=(x.paga===p.id?Math.round(x.importe*100):0)-parte(x,p.id);});if(t>0)s[0]+=t;else s[1]-=t;});
- d={u:yo,m:m,n:r[0].length?r[0][0].nombre:'',g:r[1].reduce(function(a,x){return a+(x.tipo==='Ingreso'?0:Math.round(x.importe*100));},0),l:r[2].reduce(function(a,x){return a+Math.round(x.limite*100);},0),s:s};dib(d);try{sessionStorage.setItem('ini',JSON.stringify(d));}catch(e){}}
+ d={u:yo,m:m,n:r[0].length?r[0][0].nombre:'',g:r[1].reduce(function(a,x){return a+(x.tipo==='Ingreso'?0:Math.round(x.importe*100));},0),l:r[2].reduce(function(a,x){return a+Math.round(x.limite*100);},0),s:s};dib(d);try{sessionStorage.setItem('ini',JSON.stringify(d));}catch(e){}['presupuesto','compartidos','super'].forEach(function(p){SB.prepara(p);});}
  catch(e){if(v!==pide)return;if(e.st===401){pinta();modo(false,true);return;}if(!$('ng').firstElementChild){$('ng').textContent='—';pon('sg',SB.dime(e));}}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&SB.hay()&&L.hidden)datos();});
 // presentación: el logo se monta, sale el nombre y las olas dejan sitio al formulario
