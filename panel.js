@@ -12,8 +12,8 @@ function num(v){var s=String(v).replace(/[€\s]/g,'');if(s.indexOf(',')>=0)s=s.
 function suma(per,tope){var r={i:0,g:0,c:{},f:[]};M.forEach(function(m){if(m.fecha.slice(0,per.length)!==per||(tope&&m.fecha.slice(8)>tope))return;r.f.push(m);if(m.tipo==='Ingreso')r.i+=m.importe;else{r.g+=m.importe;r.c[m.categoria]=(r.c[m.categoria]||0)+m.importe;}});return r;}
 function antes(k){if(k.length===4)return String(k-1);var a=+k.slice(0,4),m=+k.slice(5)-1;if(!m){a--;m=12;}return a+'-'+('0'+m).slice(-2);}
 function compara(){if(cur>hoy.slice(0,7))return null;var enc=cur===hoy.slice(0,7),p=antes(cur);if(cur.length===4)return null;var s=suma(p,enc?hoy.slice(8):null);return s.f.length?{s:s,t:enc?'vs '+(+hoy.slice(8))+' de '+MN[+p.slice(5)-1]:'vs '+MN[+p.slice(5)-1]}:null;}
-// en positivo y verde lo que has gastado de menos; en negativo y rojo lo que has gastado de más
-function dif(a,b,t,cl){var d=b-a,p=cl==='pill';if(Math.abs(d)<.5)return '<span class="'+cl+'">Igual '+t+'</span>';var n='<span class="'+(d>0?(p?'ve':'dn'):(p?'ro':'up'))+'">'+(d>0?'+':'−')+eur(Math.abs(d))+'</span>';return '<span class="'+cl+'">'+n+' '+t+'</span>';}
+// flecha arriba y verde: has gastado menos; flecha abajo y roja: has gastado más
+function dif(a,b,t,cl){var d=b-a,p=cl==='pill';if(Math.abs(d)<.5)return '<span class="'+cl+'">Igual '+t+'</span>';var n='<span class="'+(d>0?(p?'ve':'dn'):(p?'ro':'up'))+'">'+(d>0?'▲ ':'▼ ')+eur(Math.abs(d))+'</span>';return '<span class="'+cl+'">'+n+' '+t+'</span>';}
 var FUT=12; // meses por adelantado en los que ya se puede apuntar
 function usados(){var o={};M.forEach(function(m){o[m.fecha.slice(0,7)]=1;});o[hoy.slice(0,7)]=1;return Object.keys(o).sort();}
 function tope(){return mas(hoy.slice(0,7)+'-01',FUT).slice(0,7);}
