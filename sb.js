@@ -49,3 +49,11 @@ function libre(){var a=document.activeElement;return !window.ocupado&&!document.
 async function mira(){if(document.hidden||Date.now()-u<60000)return;u=Date.now();try{var r=await fetch(location.pathname,{cache:'no-store'});if(!r.ok)return;var n=vs((await r.text()).match(/[\w.-]+\?v=\d+/g)||[]),y=vs([].map.call(document.querySelectorAll('link[href],script[src]'),function(e){return e.getAttribute('href')||e.getAttribute('src');})),k=Object.keys(n).filter(function(f){return y[f]&&n[f]>y[f];});
  if(!k.length)return;var g=k.map(function(f){return f+n[f];}).join();if(sessionStorage.getItem('version')===g||!libre())return;sessionStorage.setItem('version',g);await fetch(location.pathname,{cache:'reload'});if(libre())location.reload();}catch(e){}}
 mira();document.addEventListener('visibilitychange',mira);window.addEventListener('pageshow',function(e){if(e.persisted)mira();});})();
+// movimiento: las ventanas salen de donde se toca y las listas entran escalonadas la primera vez
+(function(){var P=HTMLDialogElement.prototype,abre=P.showModal,x=null,y,t=0,quieto=matchMedia('(prefers-reduced-motion:reduce)');
+document.addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY;t=Date.now();},{passive:true,capture:true});
+document.addEventListener('touchstart',function(){},{passive:true}); // Safari solo marca lo pulsado si alguien escucha
+P.showModal=function(){var s=this.style;s.removeProperty('--ox');s.removeProperty('--oy');abre.call(this);if(x===null||Date.now()-t>1500)return;var w=this.offsetWidth,h=this.offsetHeight;s.setProperty('--ox',(x-(innerWidth-w)/2)+'px');s.setProperty('--oy',(y-(innerHeight-h)/2)+'px');};
+var c=document.querySelector('#pan,#app'),k='vista:'+location.pathname,q='.card,.gru,.pr';if(!c||quieto.matches)return;try{if(sessionStorage.getItem(k))return;}catch(e){return;}
+var o=new MutationObserver(function(){var l=[].filter.call(c.querySelectorAll(q),function(e){var r=e.getBoundingClientRect();return r.height&&r.top<innerHeight&&!e.parentElement.closest(q);});if(!l.length)return;o.disconnect();try{sessionStorage.setItem(k,1);}catch(e){}
+l.slice(0,12).forEach(function(e,i){e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:260,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});});});o.observe(c,{childList:true,subtree:true});})();
